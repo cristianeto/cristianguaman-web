@@ -1,0 +1,11 @@
+import { defineRouting } from "next-intl/routing";
+
+/** Each language in its own words, so it is recognisable whatever the current one is. */
+export const languageNames = { en: "English", es: "Español" } as const;
+
+export const routing = defineRouting({
+  locales: ["es", "en"],
+  defaultLocale: "en",
+  // A year, so the chosen language survives closing the browser.
+  localeCookie: { maxAge: 60 * 60 * 24 * 365 },
+});

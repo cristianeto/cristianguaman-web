@@ -29,6 +29,12 @@ pnpm dev
 | `pnpm e2e`          | Build and browser tests, with accessibility |
 | `pnpm build`        | Production build                            |
 
+## Languages and theme
+
+Every page lives under `/en` and `/es`; the root follows the browser language and remembers
+the visitor's choice. Copy is in `src/i18n/messages/`. The site opens in dark, with a light
+theme one click away.
+
 ## Hosting
 
 Cloudflare Workers through [OpenNext](https://opennext.js.org/cloudflare). Cloudflare

@@ -1,0 +1,18 @@
+{
+  "Meta": {
+    "title": "Cristian Guamán · Ingeniero de Software",
+    "description": "Sitio en construcción"
+  },
+  "Home": {
+    "title": "Sitio en construcción"
+  },
+  "Header": {
+    "home": "Cristian Guamán, inicio",
+    "language": "Idioma",
+    "theme": "Cambiar tema"
+  },
+  "Footer": {
+    "role": "Ingeniero de Software",
+    "source": "Código de esta web"
+  }
+}
