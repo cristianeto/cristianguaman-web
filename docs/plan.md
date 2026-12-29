@@ -9,14 +9,15 @@ sin un `/security-review` sin hallazgos abiertos.
 | 1 | `project-setup` | Next.js, TypeScript, shadcn/ui con Tailwind, ESLint (con límites de arquitectura), Prettier, pruebas, CI, README en inglés y español, LICENSE, GitHub y Vercel | Ver una vista previa publicada | Hecho: publicado el 28/12/2026 |
 | 2 | `mockup` | Mockup en HTML de toda la landing: claro y oscuro, escritorio, tablet y móvil, con animaciones de muestra | Aprobar cómo se verá antes de programarlo | Hecho: aprobado el 28/12/2026 |
 | 3 | `cloudflare-hosting` | OpenNext y Wrangler, publicación en Cloudflare Workers con vistas previas, prueba de `proxy.ts` y retiro de Vercel | Ver el sitio en Cloudflare, donde sí se permite uso comercial | Hecho (28/12/2026) |
-| 4 | `design-and-languages` | Rutas `/es` y `/en`, temas, tipografía, encabezado, pie y base de animación | Cambiar idioma y tema | En curso |
-| 5 | `home-hero` | Portada: retrato de partículas 3D y terminal | Decir "wao" en la primera pantalla | Pendiente |
-| 6 | `portfolio` | Lista interactiva y detalle de proyectos | Recorrer los trabajos | Pendiente |
-| 7 | `services` | Cómo te ayudo (cinco servicios) y cómo trabajo | Saber qué ofrece | Pendiente |
-| 8 | `about-experience` | Bio, stack, línea de tiempo y CV | Leer el perfil y descargar el CV | Pendiente |
-| 9 | `blog` | Artículos en MDX | Publicar un artículo | Pendiente |
-| 10 | `contact` | Formulario, correo y redes | Recibir un mensaje | Pendiente |
-| 11 | `launch` | SEO, Open Graph, sitemap, Lighthouse y dominio | Compartir el enlace real | Pendiente |
+| 4 | `design-and-languages` | Rutas `/es` y `/en`, temas, tipografía, encabezado, pie y base de animación | Cambiar idioma y tema | Hecho (29/12/2026) |
+| 5 | `test-environment` | Rama y Worker de test, direcciones cortas y sin vistas previas por rama | Probar en test antes de publicar | Hecho (29/12/2026) |
+| 6 | `home-hero` | Portada: retrato de partículas 3D y terminal | Decir "wao" en la primera pantalla | Siguiente |
+| 7 | `portfolio` | Lista interactiva y detalle de proyectos | Recorrer los trabajos | Pendiente |
+| 8 | `services` | Cómo te ayudo (cinco servicios) y cómo trabajo | Saber qué ofrece | Pendiente |
+| 9 | `about-experience` | Bio, stack, línea de tiempo y CV | Leer el perfil y descargar el CV | Pendiente |
+| 10 | `blog` | Artículos en MDX | Publicar un artículo | Pendiente |
+| 11 | `contact` | Formulario, correo y redes | Recibir un mensaje | Pendiente |
+| 12 | `launch` | SEO, Open Graph, sitemap, Lighthouse y dominio | Compartir el enlace real | Pendiente |
 
 El orden en la página es: portada, portafolio, cómo te ayudo, cómo trabajo, sobre mí,
 blog y contacto.

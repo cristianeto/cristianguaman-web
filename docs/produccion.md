@@ -28,6 +28,17 @@ Si un cambio agrega un paso, se anota aquí en el mismo commit.
       → General → Delete Project.
   - Comprobar: https://cristianguaman-web.vercel.app responde 404.
   - Deshacer: volver a importar el repositorio en Vercel.
+- [x] 29/12/2026. **Direcciones y ambiente de test** (`test-environment`), en la cuenta
+      `CristianGuamanWeb`:
+  1. Workers y Pages → Your subdomain → Change → `cristianguaman`.
+  2. Worker `cristianguaman-web` → Configuración → General → Nombre → `web`.
+  3. Crear el Worker `web-test` importando el repositorio: rama de producción `test`,
+     compilación `pnpm cf:build`, despliegue `pnpm cf:deploy --env test`, sin compilaciones
+     de vista previa.
+  4. En `web`, apagar las compilaciones de ramas que no son de producción.
+  - Comprobar: https://web.cristianguaman.workers.dev y
+    https://web-test.cristianguaman.workers.dev abren; un push a una rama `feat/` no compila.
+  - Deshacer: restaurar los nombres anteriores y borrar `web-test`.
 
 ## Pendiente
 

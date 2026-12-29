@@ -38,8 +38,9 @@ theme one click away.
 ## Hosting
 
 Cloudflare Workers through [OpenNext](https://opennext.js.org/cloudflare). Cloudflare
-builds and publishes `main`, and uploads a preview for every other branch. OpenNext does
-not build on every Windows setup, so `pnpm cf:build` is checked in CI.
+builds `main` into production and the `test` branch into a test Worker; changes reach `main`
+through `test`. OpenNext does not build on every Windows setup, so `pnpm cf:build` is
+checked in CI.
 
 ## Architecture
 
