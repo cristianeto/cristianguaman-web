@@ -7,7 +7,7 @@ Si un cambio agrega un paso, se anota aquí en el mismo commit.
 
 ## Hecho
 
-- [x] 28/12/2026. **Conectar Vercel** (`project-setup`): vercel.com → Add New → Project →
+- [x] 28/12/2026. **Conectar Vercel** (ya borrado, ver abajo) (`project-setup`): vercel.com → Add New → Project →
       importar `cristianeto/cristianguaman-web`, preset Next.js, sin variables, plan Hobby.
   - Comprobar: https://cristianguaman-web.vercel.app abre. Cada push a `main` publica y
     cada PR crea una vista previa.
@@ -24,11 +24,11 @@ Si un cambio agrega un paso, se anota aquí en el mismo commit.
   - Comprobar: https://cristianguaman-web.cristianguamanweb.workers.dev abre. En Dominios,
     las URL de producción y de vista previa deben estar activadas.
   - Deshacer: en el Worker, Configuración → desconectar el repositorio (o borrar el Worker).
+- [x] 28/12/2026. **Borrar el proyecto de Vercel** (`cloudflare-hosting`): proyecto → Settings
+      → General → Delete Project.
+  - Comprobar: https://cristianguaman-web.vercel.app responde 404.
+  - Deshacer: volver a importar el repositorio en Vercel.
 
 ## Pendiente
 
-- [ ] **Borrar el proyecto de Vercel**, antes de publicar los servicios freelance: el plan
-      Hobby es para uso no comercial. En Vercel: proyecto → Settings → General → Delete
-      Project.
-  - Comprobar: https://cristianguaman-web.vercel.app deja de abrir.
-  - Deshacer: volver a importar el repositorio (ver «Conectar Vercel»).
+Nada por ahora.
