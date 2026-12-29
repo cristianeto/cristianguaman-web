@@ -34,10 +34,7 @@ test("header and footer work with the keyboard", async ({ page }) => {
   }
   await page.keyboard.press("Tab");
   await expect(page.locator("#work").getByRole("button", { name: "Pause" })).toBeFocused();
-  await page
-    .locator('#services [data-for="client"]')
-    .getByRole("button", { name: /Systems/ })
-    .focus();
+  await page.locator("#about").getByRole("link", { name: "LinkedIn" }).focus();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "GitHub" })).toBeFocused();
 });

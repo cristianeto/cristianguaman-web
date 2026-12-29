@@ -1,4 +1,5 @@
 import { ParticleStage } from "@/components/motion/particle-stage";
+import { About } from "@/features/about/about";
 import { Hero } from "@/features/hero/hero";
 import { Portfolio } from "@/features/portfolio/portfolio";
 import { Process } from "@/features/services/process";
@@ -15,6 +16,7 @@ export default function Home() {
       <Portfolio />
       <Services />
       <Process />
+      <About />
     </main>
   );
 }

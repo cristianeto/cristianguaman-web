@@ -142,3 +142,14 @@ html:not([data-audience="recruiter"]) [data-for="recruiter"],
 html[data-audience="recruiter"] [data-for="client"] {
   display: none !important;
 }
+
+/* The jobs of the timeline drift gently while they wait to be opened. */
+@theme {
+  --animate-float: float 5s ease-in-out infinite;
+
+  @keyframes float {
+    50% {
+      transform: translateY(-7px);
+    }
+  }
+}

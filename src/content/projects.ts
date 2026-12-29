@@ -100,10 +100,10 @@ export const projects: Project[] = [
       en: "Knowing where each vehicle is, in real time, from its GPS.",
     },
     solution: {
-      es: "Servicios en Node.js y .NET que decodifican el protocolo Teltonika, capturan cambios de PostgreSQL con Debezium y Kafka y los llevan al mapa por gRPC y WebSockets.",
-      en: "Node.js and .NET services that decode the Teltonika protocol, capture PostgreSQL changes with Debezium and Kafka and push them to the map over gRPC and WebSockets.",
+      es: "Servicios en Node.js y .NET Core que decodifican el protocolo Teltonika, capturan cambios de PostgreSQL con Debezium y Kafka y los llevan al mapa por gRPC y WebSockets.",
+      en: "Node.js and .NET Core services that decode the Teltonika protocol, capture PostgreSQL changes with Debezium and Kafka and push them to the map over gRPC and WebSockets.",
     },
-    tags: ["Node.js", ".NET", "Kafka", "PostgreSQL", "gRPC"],
+    tags: ["Node.js", ".NET Core", "Kafka", "PostgreSQL", "gRPC"],
   },
   {
     id: "other",

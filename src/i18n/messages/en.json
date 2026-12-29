@@ -35,7 +35,7 @@
     "recruiterTerminal": {
       "stack": {
         "command": "$ cristian --stack",
-        "answer": "Angular · React · .NET · Java · Node.js · AWS"
+        "answer": "Angular · React · .NET Core · Java · Node.js · AWS"
       },
       "experience": {
         "command": "$ cristian --experience",
@@ -96,6 +96,17 @@
     "recruiter": {
       "long": "I'm recruiting",
       "short": "Recruiter"
+    }
+  },
+  "About": {
+    "kicker": "about me",
+    "title": "Who is behind this",
+    "bio": "I'm Cristian, from Ecuador. I like to understand the problem before writing code.",
+    "experience": "experience",
+    "education": "education",
+    "languages": {
+      "label": "Languages",
+      "list": "Native Spanish · Intermediate English (B1)"
     }
   }
 }

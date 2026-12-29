@@ -96,13 +96,16 @@ export const recruiterSkills: Service[] = [
       en: "REST, SOAP and gRPC services, and real-time data.",
     },
     items: [
-      { es: ".NET, Java con Spring Boot y Node.js", en: ".NET, Java with Spring Boot and Node.js" },
+      {
+        es: ".NET Core, Java con Spring Boot y Node.js",
+        en: ".NET Core, Java with Spring Boot and Node.js",
+      },
       {
         es: "SQL Server, Oracle, MySQL, PostgreSQL y MongoDB",
         en: "SQL Server, Oracle, MySQL, PostgreSQL and MongoDB",
       },
     ],
-    tags: [same(".NET"), same("Spring Boot"), same("Node.js"), same("Kafka")],
+    tags: [same(".NET Core"), same("Spring Boot"), same("Node.js"), same("Kafka")],
   },
   {
     id: "applied-ai",

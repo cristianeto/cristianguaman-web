@@ -16,7 +16,7 @@ sin un `/security-review` sin hallazgos abiertos.
 | 8 | `services` | Cómo te ayudo (seis servicios, la IA primero) y cómo trabajo | Saber qué ofrece | En curso |
 | 9 | `portfolio-carousel` | Portafolio en carrusel con capturas, con el nombre «Portafolio» | Ver los trabajos | En curso |
 | 10 | `audience-switch` | Selector «reclutador / cliente» que cambia frase, proyectos y servicios | Leer la web según a qué se viene | En curso |
-| 11 | `about-experience` | Bio, stack, línea de tiempo y CV | Leer el perfil y descargar el CV | Pendiente |
+| 11 | `about-experience` | Sobre mí, línea de tiempo y formación; la descarga del CV queda para después | Leer el perfil y la trayectoria | En curso |
 | 12 | `blog` | Artículos en MDX | Publicar un artículo | Pendiente |
 | 13 | `contact` | Formulario, correo y redes | Recibir un mensaje | Pendiente |
 | 14 | `launch` | SEO, Open Graph, sitemap, Lighthouse y dominio | Compartir el enlace real | Pendiente |
