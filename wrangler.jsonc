@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "cristianguaman-web",
+  // The top level is production (main). The test Worker is env.test (branch test).
+  "name": "web",
   // Account "CristianGuamanWeb", only for this site. Not a secret; it stops Wrangler and
   // Workers Builds from publishing to any other account.
   "account_id": "c04cd5132ef34d2e51de63f9fe3f4afc",
@@ -11,5 +12,12 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS",
   },
-  "preview_urls": true,
+  "workers_dev": true,
+  // Only the two fixed addresses: no URL per branch or per push.
+  "preview_urls": false,
+  "env": {
+    "test": {
+      "name": "web-test",
+    },
+  },
 }

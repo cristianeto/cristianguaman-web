@@ -27,8 +27,10 @@ duda, la solución más simple que se vea y se sienta muy bien.
   misma carpeta.
 - Antes de programar: propuesta y tareas aprobadas por Cristian.
 - Una rama por change (`feat/<tema>`, `fix/<tema>`, `chore/<tema>`), desde `main`,
-  con PR hacia `main`. Cloudflare (Workers Builds) sube una vista previa por rama y
-  publica `main`. No publicar desde el equipo local (`pnpm cf:deploy`).
+  con PR hacia `test`. Cuando Cristian lo prueba en test, otro PR de `test` a `main` lo
+  publica. A `main` solo se llega desde `test`. Cloudflare (Workers Builds) publica cada
+  rama en su Worker; no hay vistas previas por rama. No publicar desde el equipo local
+  (`pnpm cf:deploy`).
   El primer commit del repositorio va directo en `main`.
 - **Ningún commit, push, PR ni despliegue sin orden expresa.** Una orden no cubre
   el paso siguiente. El merge lo hace siempre Cristian; Claude nunca hace merge.

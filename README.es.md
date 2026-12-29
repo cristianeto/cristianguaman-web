@@ -37,9 +37,10 @@ tiene un tema claro a un clic.
 
 ## Hospedaje
 
-Cloudflare Workers con [OpenNext](https://opennext.js.org/cloudflare). Cloudflare compila y
-publica `main`, y sube una vista previa por cada otra rama. OpenNext no compila en todos
-los equipos con Windows, así que `pnpm cf:build` se comprueba en el CI.
+Cloudflare Workers con [OpenNext](https://opennext.js.org/cloudflare). Cloudflare compila
+`main` en producción y la rama `test` en un Worker de test; a `main` se llega pasando por
+`test`. OpenNext no compila en todos los equipos con Windows, así que `pnpm cf:build` se
+comprueba en el CI.
 
 ## Arquitectura
 

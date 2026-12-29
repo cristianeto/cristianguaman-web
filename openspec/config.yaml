@@ -11,7 +11,7 @@ context: |
   base-nova, iconos lucide, componentes en src/components/ui/), next-intl (rutas /es y
   /en; inglés si el navegador pide otro idioma), Motion para animaciones, pnpm, ESLint, Prettier,
   Vitest, Playwright con axe, GitHub Actions. Hospedaje: Cloudflare Workers con OpenNext (@opennextjs/cloudflare),
-  porque permite uso comercial en el plan gratuito. Sin APIs propias de Cloudflare en las secciones. proxy.ts en OpenNext es
+  porque permite uso comercial en el plan gratuito. Dos ambientes: rama test (Worker web-test) y main (Worker web). Sin APIs propias de Cloudflare en las secciones. proxy.ts en OpenNext es
   experimental: probarlo, y si falla usar middleware.ts. OpenNext no es del todo compatible con
   Windows: lo publicado lo compila Cloudflare (Workers Builds). Repositorio público.
   Diseño aprobado ("Sistema vivo", enlace en mockups.md, ver CLAUDE.md): fondo #07090a, texto
