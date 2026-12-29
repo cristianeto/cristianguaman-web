@@ -9,8 +9,7 @@ const ParticleCanvas = dynamic(
 );
 
 /**
- * Column where the particles live. It sticks while the sections beside it scroll, and each
- * one chooses the figure with StageSection.
+ * Column where the portrait lives. It sticks while the section beside it scrolls.
  */
 export function ParticleStage() {
   return (

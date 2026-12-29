@@ -7,7 +7,7 @@ export function ProjectDetail({ project, locale }: { project: Project; locale: L
   const t = useTranslations("Portfolio");
 
   return (
-    <div className="text-muted-foreground pb-5 pl-3.5 text-[15px]">
+    <div className="text-muted-foreground text-[15px]">
       {"works" in project ? (
         <ul className="space-y-3">
           {project.works.map(({ years, description }) => (

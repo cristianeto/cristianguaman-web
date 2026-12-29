@@ -14,7 +14,7 @@ sin un `/security-review` sin hallazgos abiertos.
 | 6 | `home-hero` | Portada: retrato de partículas 3D y terminal | Decir "wao" en la primera pantalla | En curso |
 | 7 | `portfolio` | Lista interactiva y detalle de proyectos | Recorrer los trabajos | Hecho (29/12/2026) |
 | 8 | `services` | Cómo te ayudo (seis servicios, la IA primero) y cómo trabajo | Saber qué ofrece | En curso |
-| 9 | `portfolio-carousel` | Portafolio en carrusel con capturas, con el nombre «Portafolio» | Ver los trabajos | Pendiente |
+| 9 | `portfolio-carousel` | Portafolio en carrusel con capturas, con el nombre «Portafolio» | Ver los trabajos | En curso |
 | 10 | `audience-switch` | Selector «reclutador / cliente» que cambia frase, proyectos y servicios | Leer la web según a qué se viene | Pendiente |
 | 11 | `about-experience` | Bio, stack, línea de tiempo y CV | Leer el perfil y descargar el CV | Pendiente |
 | 12 | `blog` | Artículos en MDX | Publicar un artículo | Pendiente |

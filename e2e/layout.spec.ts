@@ -22,7 +22,7 @@ test("header and footer work with the keyboard", async ({ page }) => {
   await expect(page.locator("html")).toHaveClass(/\blight\b/);
   // The projects and services come between the header and the footer.
   await page.keyboard.press("Tab");
-  await expect(page.getByRole("button", { name: /Citiomed/ })).toBeFocused();
+  await expect(page.locator("#work").getByRole("button", { name: "Pause" })).toBeFocused();
   await page.getByRole("button", { name: /Architecture/ }).focus();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "GitHub" })).toBeFocused();

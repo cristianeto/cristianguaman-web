@@ -33,11 +33,13 @@
     "ai": "+ IA aplicada: asistentes, agentes y automatización"
   },
   "Portfolio": {
-    "kicker": "portafolio",
-    "title": "Proyectos",
+    "kicker": "trabajos",
+    "title": "Portafolio",
     "problem": "Problema",
     "solution": "Solución",
-    "visit": "Visitar {site}"
+    "visit": "Visitar {site}",
+    "pause": "Pausar",
+    "resume": "Seguir"
   },
   "Services": {
     "kicker": "cómo te ayudo",

@@ -12,44 +12,82 @@ test.describe("without JavaScript", () => {
   });
 });
 
-test("one project is open at a time, chosen with the keyboard", async ({ page }) => {
+test("the section is called Portfolio and shows one detail at a time", async ({ page }) => {
   await page.goto("/en");
-  const citiomed = page.getByRole("button", { name: /Citiomed/ });
-  const localfino = page.getByRole("button", { name: /Localfino/ });
-  await expect(citiomed).toHaveAttribute("aria-expanded", "true");
+  await expect(page.locator("#work h2")).toHaveText("Portfolio");
+  await page.locator("#work").scrollIntoViewIfNeeded();
 
+  const localfino = page.getByRole("button", { name: "Localfino" });
   await localfino.focus();
-  await page.keyboard.press("Enter");
 
-  await expect(localfino).toHaveAttribute("aria-expanded", "true");
-  await expect(citiomed).toHaveAttribute("aria-expanded", "false");
+  await expect(localfino).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByText("a calendar per stylist")).toBeVisible();
   await expect(page.getByText("Clinics book")).toBeHidden();
+  await expect(page.locator('[data-card][data-front="true"]')).toContainText("Localfino");
 });
 
-test("only the two authorised sites are linked", async ({ page }) => {
+test("the ring turns by itself until it is paused", async ({ page }) => {
+  await page.goto("/en");
+  await page.locator("#work").scrollIntoViewIfNeeded();
+  await page.mouse.move(2, 2);
+  const first = page.locator("[data-card]").first();
+  const where = () => first.getAttribute("style");
+
+  const start = await where();
+  await expect.poll(where).not.toBe(start);
+  await page.locator("#work").getByRole("button", { name: "Pause" }).click();
+  await page.mouse.move(2, 2);
+  await page.locator("#work").getByRole("button", { name: "Resume" }).blur();
+  const stopped = await where();
+  await page.waitForTimeout(500);
+  expect(await where()).toBe(stopped);
+});
+
+test("it stops under the mouse and goes on when the mouse leaves", async ({ page }) => {
+  await page.goto("/en");
+  await page.locator("#work").scrollIntoViewIfNeeded();
+  const where = () => page.locator("[data-card]").first().getAttribute("style");
+  const still = async () => {
+    const before = await where();
+    await page.waitForTimeout(400);
+    return before === (await where());
+  };
+
+  await page.locator("#work").getByRole("button", { name: "Localfino" }).click();
+  await page.waitForTimeout(1000);
+  expect(await still()).toBe(true);
+
+  await page.mouse.move(2, 2);
+  expect(await still()).toBe(false);
+});
+
+test("Citiomed shows its screenshot and only the two authorised sites are linked", async ({
+  page,
+}) => {
   await page.goto("/en");
 
+  const shot = page.locator("#work img");
+  await expect(shot).toHaveCount(1);
+  await expect
+    .poll(() => shot.evaluate((img: HTMLImageElement) => img.naturalWidth))
+    .toBeGreaterThan(0);
   const links = await page
     .locator("#work a")
     .evaluateAll((all) => all.map((link) => link.getAttribute("href")));
   expect(links).toEqual(["https://citiomed.com", "https://localfino.com"]);
 });
 
-for (const reducedMotion of ["no-preference", "reduce"] as const) {
-  test(`the figure follows the section and the project (${reducedMotion})`, async ({ page }) => {
-    await page.emulateMedia({ reducedMotion });
+test.describe("reduced motion", () => {
+  test.use({ contextOptions: { reducedMotion: "reduce" } });
+
+  test("the ring does not turn by itself", async ({ page }) => {
     await page.goto("/en");
-    const canvas = page.getByTestId("particles");
-    await expect(canvas).toHaveAttribute("data-figure", "person");
+    await page.locator("#work").scrollIntoViewIfNeeded();
+    const first = page.locator("[data-card]").first();
+    const start = await first.getAttribute("style");
+    await page.waitForTimeout(500);
 
-    await page.locator("#work h2").evaluate((h2) => h2.scrollIntoView({ behavior: "instant" }));
-    await expect(canvas).toHaveAttribute("data-figure", "calendar");
-
-    await page.getByRole("button", { name: /Vehicle tracking/ }).click();
-    await expect(canvas).toHaveAttribute("data-figure", "pin");
-
-    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
-    await expect(canvas).toHaveAttribute("data-figure", "person");
+    expect(await first.getAttribute("style")).toBe(start);
+    await expect(page.locator("#work").getByRole("button", { name: "Pause" })).toHaveCount(0);
   });
-}
+});

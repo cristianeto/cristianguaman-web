@@ -1,6 +1,5 @@
 import { useTranslations } from "next-intl";
 
-import { StageSection } from "@/components/motion/stage-section";
 import { profile } from "@/content/profile";
 
 import { Terminal } from "./terminal";
@@ -16,10 +15,7 @@ export function Hero() {
 
   return (
     // On narrow screens the text sits below the portrait and covers it while scrolling.
-    <StageSection
-      figure="person"
-      className="max-lg:to-background max-lg:via-background relative flex min-h-svh flex-col justify-center px-[clamp(16px,5vw,72px)] pb-20 max-lg:bg-linear-to-b max-lg:from-transparent max-lg:from-[36svh] max-lg:via-[47svh] max-lg:pt-[46svh] lg:w-[52vw] lg:pt-24 lg:pr-0"
-    >
+    <section className="max-lg:to-background max-lg:via-background relative flex min-h-svh flex-col justify-center px-[clamp(16px,5vw,72px)] pb-20 max-lg:bg-linear-to-b max-lg:from-transparent max-lg:from-[36svh] max-lg:via-[47svh] max-lg:pt-[46svh] lg:w-[52vw] lg:pt-24 lg:pr-0">
       <div className="motion-safe:animate-in motion-safe:slide-in-from-bottom-6 motion-safe:duration-700">
         <p className="text-brand mb-4 font-mono text-[13px] tracking-[0.14em] uppercase">
           {t("hello")}
@@ -39,6 +35,6 @@ export function Hero() {
         </p>
         <Terminal entries={entries} />
       </div>
-    </StageSection>
+    </section>
   );
 }

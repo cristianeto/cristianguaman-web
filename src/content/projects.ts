@@ -9,6 +9,8 @@ type BaseProject = {
   /** One or two words shown beside the name. */
   kind: Localized;
   figure: ShapeName;
+  /** Screenshot under public/; without one the figure is drawn. No client data in it. */
+  image?: string;
 };
 
 export type Project = BaseProject &
@@ -34,6 +36,7 @@ export const projects: Project[] = [
     name: same("Citiomed"),
     kind: product,
     figure: "calendar",
+    image: "/projects/citiomed.jpg",
     role: owner,
     problem: {
       es: "Las clínicas agendan y recuerdan citas a mano.",

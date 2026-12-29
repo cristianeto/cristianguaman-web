@@ -33,11 +33,13 @@
     "ai": "+ Applied AI: assistants, agents and automation"
   },
   "Portfolio": {
-    "kicker": "portfolio",
-    "title": "Projects",
+    "kicker": "work",
+    "title": "Portfolio",
     "problem": "Problem",
     "solution": "Solution",
-    "visit": "Visit {site}"
+    "visit": "Visit {site}",
+    "pause": "Pause",
+    "resume": "Resume"
   },
   "Services": {
     "kicker": "how I help",

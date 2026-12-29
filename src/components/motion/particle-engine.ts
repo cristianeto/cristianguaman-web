@@ -1,5 +1,5 @@
-import { samplePoints, type Point } from "./sample-points";
-import { BOARD, paintShape, type ShapeName } from "./shapes";
+import { samplePoints } from "./sample-points";
+import { BOARD, paintShape } from "./shapes";
 import { watchHold } from "./watch-hold";
 
 const GLYPHS = ["0", "1", "{", "}", "<", ">", "/", ";", "=", "(", ")"];
@@ -15,27 +15,15 @@ type Particle = {
   pull: number;
 };
 
-/** Animates the particles. `show` sends them to another figure; `stop` tears all down. */
+/** Animates the portrait. Returns the teardown. */
 export function startParticles(canvas: HTMLCanvasElement, still: boolean) {
   const context = canvas.getContext("2d");
-  if (!context) return { show: () => {}, stop: () => {} };
+  if (!context) return () => {};
 
   const count = window.innerWidth < 600 ? 3200 : 7500;
-  const sampled = new Map<ShapeName, Point[]>();
-  const pointsOf = (name: ShapeName) => {
-    let points = sampled.get(name);
-    if (!points) {
-      const data = paintShape(name).getContext("2d")!.getImageData(0, 0, BOARD.width, BOARD.height);
-      points = samplePoints(data.data, BOARD.width, BOARD.height, count);
-      sampled.set(name, points);
-    }
-    return points;
-  };
-
-  let figure: ShapeName = "person";
-  let targets = pointsOf(figure);
-  // The lens reveals the portrait only.
   const portrait = paintShape("person");
+  const data = portrait.getContext("2d")!.getImageData(0, 0, BOARD.width, BOARD.height).data;
+  const targets = samplePoints(data, BOARD.width, BOARD.height, count);
   const particles: Particle[] = targets.map(() => ({
     x: (Math.random() - 0.5) * 1400,
     y: (Math.random() - 0.5) * 1400,
@@ -161,7 +149,7 @@ export function startParticles(canvas: HTMLCanvasElement, still: boolean) {
     });
 
     context.globalAlpha = 1;
-    if (inside && figure === "person") drawLens(lensRadius());
+    if (inside) drawLens(lensRadius());
   };
 
   const loop = (time: number) => {
@@ -209,17 +197,7 @@ export function startParticles(canvas: HTMLCanvasElement, still: boolean) {
     const target = event.target as Element;
     if (!still && !target.closest("a, button, input, label")) scatter(34);
   };
-  const show = (next: ShapeName) => {
-    canvas.dataset.figure = next;
-    if (next === figure) return;
-    figure = next;
-    targets = pointsOf(next);
-    if (still) draw(0);
-    else scatter(18);
-  };
-
   const stopHold = watchHold(canvas, {
-    enabled: () => figure === "person",
     // Above the finger, so the fingertip does not cover what the lens shows.
     move: (x, y) => place(x, y - lensRadius() - 16),
     end: hide,
@@ -250,10 +228,9 @@ export function startParticles(canvas: HTMLCanvasElement, still: boolean) {
   window.addEventListener("pointerdown", burst);
   window.addEventListener("pointerup", leavePointer);
   window.addEventListener("pointercancel", leavePointer);
-  canvas.dataset.figure = figure;
   update();
 
-  const stop = () => {
+  return () => {
     cancelAnimationFrame(frame);
     stopHold();
     sizeObserver.disconnect();
@@ -265,6 +242,4 @@ export function startParticles(canvas: HTMLCanvasElement, still: boolean) {
     window.removeEventListener("pointerup", leavePointer);
     window.removeEventListener("pointercancel", leavePointer);
   };
-
-  return { show, stop };
 }

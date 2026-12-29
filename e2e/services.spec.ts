@@ -36,9 +36,9 @@ test("the panels take turns and can be paused", async ({ page }) => {
 
   const presence = page.getByRole("button", { name: /Presence/ });
   await expect(presence).toHaveAttribute("aria-expanded", "true", { timeout: 9000 });
-  await page.getByRole("button", { name: "Pause" }).click();
+  await page.locator("#services").getByRole("button", { name: "Pause" }).click();
   await expect(page.getByTestId("progress")).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Resume" })).toBeVisible();
+  await expect(page.locator("#services").getByRole("button", { name: "Resume" })).toBeVisible();
 });
 
 test.describe("reduced motion", () => {
@@ -49,6 +49,6 @@ test.describe("reduced motion", () => {
     await page.locator("#services").scrollIntoViewIfNeeded();
 
     await expect(page.getByTestId("progress")).toHaveCount(0);
-    await expect(page.getByRole("button", { name: "Pause" })).toHaveCount(0);
+    await expect(page.locator("#services").getByRole("button", { name: "Pause" })).toHaveCount(0);
   });
 });
