@@ -48,3 +48,8 @@ next-env.d.ts
 # local agent tooling
 .claude/
 .agents/
+
+# cloudflare
+.open-next/
+.wrangler/
+.dev.vars
