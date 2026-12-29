@@ -1,0 +1,39 @@
+schema: spec-driven
+
+context: |
+  Producto: landing y portafolio personal de un desarrollador full stack, en español e inglés,
+  para conseguir empleo y clientes freelance. Es una landing, no una web app.
+  Estilo: cinemático y animado, oscuro por defecto con tema claro, tipografía grande y
+  microinteracciones, sin sacrificar velocidad ni accesibilidad. El 3D, si se aprueba en el
+  mockup, es ligero (partículas en canvas), diferido y con alternativa en movimiento reducido.
+
+  Stack: Next.js (App Router, TypeScript estricto), React, shadcn/ui sobre Tailwind CSS y Base UI (estilo
+  base-nova, iconos lucide, componentes en src/components/ui/), next-intl (rutas /es y
+  /en; inglés si el navegador pide otro idioma), Motion para animaciones, pnpm, ESLint, Prettier,
+  Vitest, Playwright con axe, GitHub Actions y Vercel. Repositorio público.
+  Diseño aprobado ("Sistema vivo", enlace en mockups.md, ver CLAUDE.md): fondo #07090a, texto
+  #eef3ea, acento #b6f23c (en claro #3d6b08 sobre #f4f6ee), Space Grotesk y JetBrains Mono.
+  Un solo canvas de partículas fijo (retrato y una figura por sección), terminal que escribe,
+  portafolio como lista interactiva. Títulos sin animación letra por letra y sin cintas en
+  movimiento. Orden: portada, portafolio, cómo te ayudo, cómo trabajo, sobre mí, blog, contacto.
+
+  Sin base de datos, panel ni autenticación: el contenido es TypeScript y MDX en el repositorio.
+  Contacto: Server Action con validación Zod, honeypot y correo con Resend; BotID o rate
+  limiting solo si aparece spam.
+
+  Arquitectura por secciones: src/app/[locale], features/<seccion>, components, content, i18n
+  y lib, con dependencias en un solo sentido y sin imports entre secciones (comprobado con ESLint).
+
+  Detalle de arquitectura, flujo, licencia, SOLID, pruebas y calidad de interfaz: CLAUDE.md.
+
+rules:
+  proposal:
+    - Escribir en español, en menos de una página, con lo que queda fuera.
+    - Un change cubre una sola sección de docs/plan.md.
+  specs:
+    - Describir solo comportamiento visible, con pocos requisitos.
+  design:
+    - Crearlo solo si hay una decisión real que tomar; ser breve.
+  tasks:
+    - Cada tarea dice cómo se comprueba.
+    - Si hay un paso a mano en producción, incluir la tarea de anotarlo en docs/produccion.md.
