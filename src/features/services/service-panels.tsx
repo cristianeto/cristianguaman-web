@@ -69,7 +69,7 @@ export function ServicePanels({
               data-panel
               data-open={active}
               className={cn(
-                "bg-card relative overflow-hidden rounded-2xl border",
+                "bg-card relative overflow-hidden rounded-2xl border ease-in-out motion-safe:transition-[flex-grow,border-color] motion-safe:duration-700",
                 active ? "border-brand xl:flex-[4.6_1_0]" : "min-h-19 xl:min-w-0 xl:flex-[1_1_0]",
               )}
               onPointerEnter={(event) => event.pointerType === "mouse" && choose()}
@@ -78,9 +78,11 @@ export function ServicePanels({
               onBlur={() => setHeld(false)}
             >
               <div
+                // A new key replays the fade when the panel opens or closes.
+                key={String(active)}
                 data-panel-figure
                 className={cn(
-                  "pointer-events-none absolute",
+                  "motion-safe:animate-in motion-safe:fade-in motion-safe:duration-700 pointer-events-none absolute",
                   active
                     ? "inset-x-0 top-0 h-52 xl:inset-y-0 xl:right-0 xl:left-[46%] xl:h-auto"
                     : "top-2 right-2 h-15 w-22 xl:inset-x-1.5 xl:top-4 xl:h-36 xl:w-auto",
@@ -89,7 +91,7 @@ export function ServicePanels({
                 <FigureCanvas figure={service.figure} active={active && inView} />
               </div>
 
-              <h3 className={cn(active && "relative px-5 pt-54 xl:w-[52%] xl:px-7 xl:pt-7")}>
+              <h3 className={cn(active && "relative px-5 pt-54 xl:w-70 xl:px-7 xl:pt-7")}>
                 <button
                   type="button"
                   aria-expanded={active}
@@ -105,7 +107,13 @@ export function ServicePanels({
                       : "absolute inset-0 flex items-center px-5 text-left text-xl focus-visible:-outline-offset-4 xl:items-end xl:justify-center xl:px-0 xl:pb-5",
                   )}
                 >
-                  <span className={cn(!active && "xl:rotate-180 xl:[writing-mode:vertical-rl]")}>
+                  <span
+                    key={String(active)}
+                    className={cn(
+                      "motion-safe:animate-in motion-safe:fade-in motion-safe:duration-700",
+                      !active && "xl:rotate-180 xl:[writing-mode:vertical-rl]",
+                    )}
+                  >
                     <span className="text-brand me-2 font-mono text-[13px]">
                       {String(i + 1).padStart(2, "0")}
                     </span>
@@ -118,9 +126,9 @@ export function ServicePanels({
                 id={bodyId}
                 data-panel-body
                 className={cn(
-                  "relative px-5 pt-2 pb-6 xl:w-[52%] xl:px-7",
+                  "relative px-5 pt-2 pb-6 xl:w-70 xl:px-7",
                   active
-                    ? "motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-left-4"
+                    ? "motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:fill-mode-backwards motion-safe:delay-300 motion-safe:duration-500"
                     : "hidden",
                 )}
               >
