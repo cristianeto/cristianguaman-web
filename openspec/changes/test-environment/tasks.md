@@ -8,10 +8,10 @@
 
 ## 2. Cloudflare
 
-- [ ] 2.1 Crear la rama `test` en GitHub
+- [x] 2.1 Crear la rama `test` en GitHub
 - [ ] 2.2 Cristian cambia el subdominio, renombra el Worker a `web` y crea `web-test` conectado a `test`; las dos direcciones abren
 - [ ] 2.3 Apagar las compilaciones de otras ramas en los dos Workers; un push a una rama `feat/` no genera dirección
 
 ## 3. Cierre
 
-- [ ] 3.1 Correr `/security-review`; no queda ningún hallazgo abierto
+- [x] 3.1 Correr `/security-review`; no queda ningún hallazgo abierto
