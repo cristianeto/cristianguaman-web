@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cristianguaman-web",
+  // Account "CristianGuamanWeb", only for this site. Not a secret; it stops Wrangler and
+  // Workers Builds from publishing to any other account.
+  "account_id": "c04cd5132ef34d2e51de63f9fe3f4afc",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+  },
+  "preview_urls": true,
+}

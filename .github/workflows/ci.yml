@@ -23,5 +23,7 @@ jobs:
       - run: pnpm format:check
       - run: pnpm typecheck
       - run: pnpm test
+      # Cloudflare bundle; it does not build on Windows.
+      - run: pnpm cf:build
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm e2e

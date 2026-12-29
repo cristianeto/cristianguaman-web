@@ -29,6 +29,12 @@ pnpm dev
 | `pnpm e2e`          | Compila y prueba en el navegador, accesibilidad |
 | `pnpm build`        | Compilación de producción                       |
 
+## Hospedaje
+
+Cloudflare Workers con [OpenNext](https://opennext.js.org/cloudflare). Cloudflare compila y
+publica `main`, y sube una vista previa por cada otra rama. OpenNext no compila en todos
+los equipos con Windows, así que `pnpm cf:build` se comprueba en el CI.
+
 ## Arquitectura
 
 Organizada por secciones de la página, con pocas capas. Las dependencias van en un solo

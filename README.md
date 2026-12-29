@@ -29,6 +29,12 @@ pnpm dev
 | `pnpm e2e`          | Build and browser tests, with accessibility |
 | `pnpm build`        | Production build                            |
 
+## Hosting
+
+Cloudflare Workers through [OpenNext](https://opennext.js.org/cloudflare). Cloudflare
+builds and publishes `main`, and uploads a preview for every other branch. OpenNext does
+not build on every Windows setup, so `pnpm cf:build` is checked in CI.
+
 ## Architecture
 
 Organized by page section, with few layers. Dependencies go one way only, and ESLint
