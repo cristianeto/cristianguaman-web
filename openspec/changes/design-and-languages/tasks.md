@@ -21,4 +21,4 @@
 
 ## 4. Cierre
 
-- [ ] 4.1 Correr `/security-review`; no queda ningún hallazgo abierto
+- [x] 4.1 Correr `/security-review`; no queda ningún hallazgo abierto
