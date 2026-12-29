@@ -29,6 +29,9 @@ export function Hero() {
           {profile.lastName}
           <span className="text-brand block">{t("role")}</span>
         </h1>
+        <p className="text-muted-foreground mt-4 font-mono text-[clamp(14px,1.35vw,19px)] leading-snug font-medium">
+          {t("ai")}
+        </p>
         <p className="text-muted-foreground mt-6 max-w-[44ch] text-[clamp(17px,1.4vw,21px)]">
           {t.rich("lead", {
             strong: (chunks) => <strong className="text-foreground font-medium">{chunks}</strong>,

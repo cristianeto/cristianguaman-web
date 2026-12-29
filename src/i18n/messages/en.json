@@ -29,7 +29,8 @@
         "command": "$ cristian --delivers",
         "answer": "clean, fast code you can maintain"
       }
-    }
+    },
+    "ai": "+ Applied AI: assistants, agents and automation"
   },
   "Portfolio": {
     "kicker": "portfolio",
@@ -37,5 +38,33 @@
     "problem": "Problem",
     "solution": "Solution",
     "visit": "Visit {site}"
+  },
+  "Services": {
+    "kicker": "how I help",
+    "title": "What can I do for you?",
+    "pause": "Pause",
+    "resume": "Resume"
+  },
+  "Process": {
+    "kicker": "how I work",
+    "title": "You always know where it stands",
+    "steps": {
+      "talk": {
+        "title": "We talk",
+        "text": "I learn your business and the goal."
+      },
+      "proposal": {
+        "title": "Proposal",
+        "text": "Scope, timeline and price in writing."
+      },
+      "build": {
+        "title": "I build",
+        "text": "You see progress on a preview link."
+      },
+      "ship": {
+        "title": "I ship",
+        "text": "On your domain, with support at launch."
+      }
+    }
   }
 }

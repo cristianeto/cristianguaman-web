@@ -125,3 +125,14 @@
     pointer-events: none;
   }
 }
+
+/* How long a service stays open before the next one. */
+@theme {
+  --animate-progress: progress 5s linear forwards;
+
+  @keyframes progress {
+    from {
+      transform: scaleX(0);
+    }
+  }
+}

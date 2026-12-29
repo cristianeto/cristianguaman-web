@@ -29,7 +29,8 @@
         "command": "$ cristian --entrega",
         "answer": "código limpio, rápido y que puedes mantener"
       }
-    }
+    },
+    "ai": "+ IA aplicada: asistentes, agentes y automatización"
   },
   "Portfolio": {
     "kicker": "portafolio",
@@ -37,5 +38,33 @@
     "problem": "Problema",
     "solution": "Solución",
     "visit": "Visitar {site}"
+  },
+  "Services": {
+    "kicker": "cómo te ayudo",
+    "title": "¿Qué puedo hacer por ti?",
+    "pause": "Pausar",
+    "resume": "Seguir"
+  },
+  "Process": {
+    "kicker": "cómo trabajo",
+    "title": "Sabes en qué va, siempre",
+    "steps": {
+      "talk": {
+        "title": "Conversamos",
+        "text": "Entiendo tu negocio y qué debe lograr."
+      },
+      "proposal": {
+        "title": "Propuesta",
+        "text": "Alcance, plazo y precio por escrito."
+      },
+      "build": {
+        "title": "Construyo",
+        "text": "Ves avances en un enlace de prueba."
+      },
+      "ship": {
+        "title": "Publico",
+        "text": "Lo dejo en tu dominio y te acompaño en el arranque."
+      }
+    }
   }
 }
