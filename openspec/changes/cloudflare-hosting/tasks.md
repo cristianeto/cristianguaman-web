@@ -15,4 +15,4 @@
 
 ## 3. Cierre
 
-- [ ] 3.1 Correr `/security-review`; no queda ningún hallazgo abierto
+- [x] 3.1 Correr `/security-review`; no queda ningún hallazgo abierto
