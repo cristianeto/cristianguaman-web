@@ -29,6 +29,12 @@ pnpm dev
 | `pnpm e2e`          | Compila y prueba en el navegador, accesibilidad |
 | `pnpm build`        | Compilación de producción                       |
 
+## Idiomas y tema
+
+Cada página vive bajo `/en` y `/es`; la raíz sigue el idioma del navegador y recuerda la
+elección del visitante. Los textos están en `src/i18n/messages/`. El sitio abre en oscuro y
+tiene un tema claro a un clic.
+
 ## Hospedaje
 
 Cloudflare Workers con [OpenNext](https://opennext.js.org/cloudflare). Cloudflare compila y
