@@ -9,7 +9,7 @@ export function SiteHeader() {
   const t = useTranslations("Header");
 
   return (
-    <header className="from-background fixed inset-x-0 top-0 z-10 flex items-center justify-between bg-linear-to-b to-transparent px-[clamp(12px,5vw,72px)] py-4">
+    <header className="from-background via-background/90 fixed inset-x-0 top-0 z-10 flex items-center justify-between bg-linear-to-b to-transparent px-[clamp(12px,5vw,72px)] py-4">
       <Link href="/" className="font-mono font-semibold">
         <span aria-hidden="true">
           {profile.mark}

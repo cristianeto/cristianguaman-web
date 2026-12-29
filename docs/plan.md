@@ -11,7 +11,7 @@ sin un `/security-review` sin hallazgos abiertos.
 | 3 | `cloudflare-hosting` | OpenNext y Wrangler, publicación en Cloudflare Workers con vistas previas, prueba de `proxy.ts` y retiro de Vercel | Ver el sitio en Cloudflare, donde sí se permite uso comercial | Hecho (28/12/2026) |
 | 4 | `design-and-languages` | Rutas `/es` y `/en`, temas, tipografía, encabezado, pie y base de animación | Cambiar idioma y tema | Hecho (29/12/2026) |
 | 5 | `test-environment` | Rama y Worker de test, direcciones cortas y sin vistas previas por rama | Probar en test antes de publicar | Hecho (29/12/2026) |
-| 6 | `home-hero` | Portada: retrato de partículas 3D y terminal | Decir "wao" en la primera pantalla | Siguiente |
+| 6 | `home-hero` | Portada: retrato de partículas 3D y terminal | Decir "wao" en la primera pantalla | En curso |
 | 7 | `portfolio` | Lista interactiva y detalle de proyectos | Recorrer los trabajos | Pendiente |
 | 8 | `services` | Cómo te ayudo (cinco servicios) y cómo trabajo | Saber qué ofrece | Pendiente |
 | 9 | `about-experience` | Bio, stack, línea de tiempo y CV | Leer el perfil y descargar el CV | Pendiente |
@@ -31,9 +31,9 @@ blog y contacto.
 
 | Qué | Lo necesita el change |
 |---|---|
-| Foto de frente, con buena luz y fondo liso | 5 |
-| De 3 a 6 proyectos reales, con problema, solución y enlaces | 6 |
-| Confirmar la descripción de cada servicio y los pasos de trabajo | 7 |
-| Experiencia, stack y CV en PDF (español e inglés) | 8 |
-| Correo de destino y enlaces a GitHub, LinkedIn y otras redes | 10 |
-| Dominio | 11 |
+| Foto de frente, con buena luz y fondo liso | 6 |
+| De 3 a 6 proyectos reales, con problema, solución y enlaces | 7 |
+| Confirmar la descripción de cada servicio y los pasos de trabajo | 8 |
+| Experiencia, stack y CV en PDF (español e inglés) | 9 |
+| Correo de destino y enlaces a GitHub, LinkedIn y otras redes | 11 |
+| Dominio | 12 |

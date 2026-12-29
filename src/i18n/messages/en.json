@@ -1,10 +1,7 @@
 {
   "Meta": {
     "title": "Cristian Guamán · Software Engineer",
-    "description": "Site under construction"
-  },
-  "Home": {
-    "title": "Site under construction"
+    "description": "I turn your idea or your problem into software that works: websites, systems and integrations."
   },
   "Header": {
     "home": "Cristian Guamán, home",
@@ -14,5 +11,24 @@
   "Footer": {
     "role": "Software Engineer",
     "source": "This site's code"
+  },
+  "Hero": {
+    "hello": "> hi, I'm",
+    "role": "Software Engineer",
+    "lead": "I turn your idea or your problem into <strong>software that works</strong>: websites, systems and integrations, designed for the people who use them.",
+    "terminal": {
+      "help": {
+        "command": "$ cristian --help-with",
+        "answer": "your website · your internal system · your integrations"
+      },
+      "when": {
+        "command": "$ cristian --when-to-call",
+        "answer": "you do by hand what a system could do"
+      },
+      "delivers": {
+        "command": "$ cristian --delivers",
+        "answer": "clean, fast code you can maintain"
+      }
+    }
   }
 }
