@@ -14,4 +14,4 @@
 ## 3. Cierre
 
 - [x] 3.1 Actualizar `docs/plan.md`, incluida la numeración del contenido pendiente
-- [ ] 3.2 Correr `/security-review`; no queda ningún hallazgo abierto
+- [x] 3.2 Correr `/security-review`; no queda ningún hallazgo abierto
