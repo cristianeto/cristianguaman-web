@@ -18,6 +18,9 @@ Si un cambio agrega un paso, se anota aquí en el mismo commit.
       `cristianguaman-web`, compilación `pnpm cf:build`, despliegue `pnpm cf:deploy`, vista
       previa `pnpm cf:upload`, compilaciones de vista previa activadas, sin Cloudflare
       Access y sin variables.
+  - La app de GitHub «Cloudflare Workers and Pages» debe tener acceso al repositorio
+    (github.com/settings/installations → Configure → Select repositories). Sin él, Cloudflare
+    muestra «desconectado de tu cuenta de Git» y los push no compilan.
   - Comprobar: https://cristianguaman-web.cristianguamanweb.workers.dev abre. En Dominios,
     las URL de producción y de vista previa deben estar activadas.
   - Deshacer: en el Worker, Configuración → desconectar el repositorio (o borrar el Worker).

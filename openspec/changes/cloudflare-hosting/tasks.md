@@ -9,7 +9,7 @@
 ## 2. Cloudflare
 
 - [x] 2.1 Cristian crea la cuenta nueva e inicia sesión con Wrangler; `wrangler whoami` la muestra
-- [ ] 2.2 Conectar Workers Builds al repositorio y anotarlo en `docs/produccion.md`; la rama da una URL de vista previa que abre
+- [x] 2.2 Conectar Workers Builds al repositorio y anotarlo en `docs/produccion.md`; la rama da una URL de vista previa que abre
 - [x] 2.3 Comprobar la cabecera de `proxy.ts` en la vista previa, anotar el resultado y quitar la prueba (28/12/2026: funciona; se comprobó en producción porque el PR 1 ya estaba fusionado)
 - [ ] 2.4 Tras el merge, comprobar la URL de producción y borrar el proyecto de Vercel; la URL de Vercel deja de responder
 
