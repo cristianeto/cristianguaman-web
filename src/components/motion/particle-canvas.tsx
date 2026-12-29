@@ -2,17 +2,23 @@
 
 import { useEffect, useRef } from "react";
 
+import { watchFigure } from "./figure-store";
 import { startParticles } from "./particle-engine";
-import type { ShapeName } from "./shapes";
 import { useReducedMotion } from "./use-reduced-motion";
 
-export function ParticleCanvas({ shape }: { shape: ShapeName }) {
+export function ParticleCanvas() {
   const ref = useRef<HTMLCanvasElement>(null);
   const still = useReducedMotion();
 
   useEffect(() => {
-    if (ref.current) return startParticles(ref.current, shape, still);
-  }, [shape, still]);
+    if (!ref.current) return;
+    const particles = startParticles(ref.current, still);
+    const unwatch = watchFigure(particles.show);
+    return () => {
+      unwatch();
+      particles.stop();
+    };
+  }, [still]);
 
   return <canvas ref={ref} data-testid="particles" className="block size-full" />;
 }

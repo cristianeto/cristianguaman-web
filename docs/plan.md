@@ -12,7 +12,7 @@ sin un `/security-review` sin hallazgos abiertos.
 | 4 | `design-and-languages` | Rutas `/es` y `/en`, temas, tipografía, encabezado, pie y base de animación | Cambiar idioma y tema | Hecho (29/12/2026) |
 | 5 | `test-environment` | Rama y Worker de test, direcciones cortas y sin vistas previas por rama | Probar en test antes de publicar | Hecho (29/12/2026) |
 | 6 | `home-hero` | Portada: retrato de partículas 3D y terminal | Decir "wao" en la primera pantalla | En curso |
-| 7 | `portfolio` | Lista interactiva y detalle de proyectos | Recorrer los trabajos | Pendiente |
+| 7 | `portfolio` | Lista interactiva y detalle de proyectos | Recorrer los trabajos | En curso |
 | 8 | `services` | Cómo te ayudo (cinco servicios) y cómo trabajo | Saber qué ofrece | Pendiente |
 | 9 | `about-experience` | Bio, stack, línea de tiempo y CV | Leer el perfil y descargar el CV | Pendiente |
 | 10 | `blog` | Artículos en MDX | Publicar un artículo | Pendiente |

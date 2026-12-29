@@ -30,5 +30,12 @@
         "answer": "clean, fast code you can maintain"
       }
     }
+  },
+  "Portfolio": {
+    "kicker": "portfolio",
+    "title": "Projects",
+    "problem": "Problem",
+    "solution": "Solution",
+    "visit": "Visit {site}"
   }
 }
