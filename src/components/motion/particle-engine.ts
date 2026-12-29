@@ -1,5 +1,6 @@
 import { samplePoints, type Point } from "./sample-points";
 import { BOARD, SHAPES, type ShapeName } from "./shapes";
+import { watchHold } from "./watch-hold";
 
 const GLYPHS = ["0", "1", "{", "}", "<", ">", "/", ";", "=", "(", ")"];
 const AWAY = -9999;
@@ -69,6 +70,8 @@ export function startParticles(canvas: HTMLCanvasElement, name: ShapeName, still
     ink.fillRect(0, 0, BOARD.width, BOARD.height);
   };
 
+  const lensRadius = () => Math.min(width, height) * 0.16;
+
   const resize = () => {
     const ratio = Math.min(window.devicePixelRatio, 2);
     ({ width, height } = canvas.getBoundingClientRect());
@@ -102,7 +105,6 @@ export function startParticles(canvas: HTMLCanvasElement, name: ShapeName, still
     const centerX = width / 2;
     const centerY = height / 2;
     const inside = pointerX > 0 && pointerX < width && pointerY > 0 && pointerY < height;
-    const radius = Math.min(width, height) * 0.16;
 
     if (!still) {
       const goalY = inside ? ((pointerX - centerX) / width) * 0.7 : Math.sin(time / 2400) * 0.35;
@@ -151,7 +153,7 @@ export function startParticles(canvas: HTMLCanvasElement, name: ShapeName, still
     });
 
     context.globalAlpha = 1;
-    if (inside) drawLens(radius);
+    if (inside) drawLens(lensRadius());
   };
 
   const loop = (time: number) => {
@@ -168,16 +170,24 @@ export function startParticles(canvas: HTMLCanvasElement, name: ShapeName, still
     else if (still) draw(0);
   };
 
-  const movePointer = (event: PointerEvent) => {
+  const place = (clientX: number, clientY: number) => {
     const rect = canvas.getBoundingClientRect();
-    pointerX = event.clientX - rect.left;
-    pointerY = event.clientY - rect.top;
+    pointerX = clientX - rect.left;
+    pointerY = clientY - rect.top;
     if (still) draw(0);
   };
-  const leavePointer = (event: PointerEvent) => {
-    if (event.type === "pointerup" && event.pointerType === "mouse") return;
+  const hide = () => {
     pointerX = pointerY = AWAY;
     if (still) draw(0);
+  };
+  // Fingers go through the touch handlers below: they also have to scroll the page.
+  const movePointer = (event: PointerEvent) => {
+    if (event.pointerType !== "touch") place(event.clientX, event.clientY);
+  };
+  const leavePointer = (event: PointerEvent) => {
+    if (event.pointerType === "touch") return;
+    if (event.type === "pointerup" && event.pointerType === "mouse") return;
+    hide();
   };
   const burst = (event: PointerEvent) => {
     movePointer(event);
@@ -189,6 +199,12 @@ export function startParticles(canvas: HTMLCanvasElement, name: ShapeName, still
       p.vz += (Math.random() - 0.5) * 54;
     }
   };
+
+  const stopHold = watchHold(canvas, {
+    // Above the finger, so the fingertip does not cover what the lens shows.
+    move: (x, y) => place(x, y - lensRadius() - 16),
+    end: hide,
+  });
 
   const sizeObserver = new ResizeObserver(() => {
     resize();
@@ -219,6 +235,7 @@ export function startParticles(canvas: HTMLCanvasElement, name: ShapeName, still
 
   return () => {
     cancelAnimationFrame(frame);
+    stopHold();
     sizeObserver.disconnect();
     viewObserver.disconnect();
     themeObserver.disconnect();

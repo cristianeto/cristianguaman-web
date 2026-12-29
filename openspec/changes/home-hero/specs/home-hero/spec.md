@@ -38,3 +38,19 @@ La portada SHALL dibujar un retrato de partículas que no impida usar ni leer el
 #### Scenario: Pantalla angosta
 - **WHEN** la pantalla mide 320 px de ancho
 - **THEN** el retrato queda sobre el texto, sin desplazamiento horizontal
+
+### Requirement: Lente con el dedo
+
+En pantallas táctiles, el retrato SHALL mostrar la lente al mantener el dedo sobre él, sin
+seleccionar texto ni mover la página mientras se mantiene, y SHALL dejar desplazar la página con
+un deslizamiento.
+
+#### Scenario: Mantener y arrastrar
+
+- **WHEN** el visitante mantiene el dedo un instante sobre el retrato y lo arrastra
+- **THEN** la lente sigue al dedo, por encima de él, y la página no se mueve ni se selecciona texto
+
+#### Scenario: Deslizar
+
+- **WHEN** el visitante desliza el dedo sobre el retrato sin detenerse
+- **THEN** la página se desplaza y la lente no aparece

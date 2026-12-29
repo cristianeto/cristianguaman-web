@@ -15,3 +15,7 @@
 
 - [x] 3.1 Actualizar `docs/plan.md`, incluida la numeración del contenido pendiente
 - [x] 3.2 Correr `/security-review`; no queda ningún hallazgo abierto
+
+## 4. Ajuste tras probar en el teléfono
+
+- [x] 4.1 Lente al mantener el dedo, sin seleccionar texto ni mover la página; e2e con toque

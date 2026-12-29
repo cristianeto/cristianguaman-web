@@ -52,3 +52,36 @@ test("the portrait stops when it is out of view", async ({ page }) => {
   });
   await expect(canvas).toHaveAttribute("data-state", "paused");
 });
+
+test.describe("touch", () => {
+  test.use({ viewport: { width: 375, height: 740 }, hasTouch: true, isMobile: true });
+
+  test("holding the portrait moves the lens; swiping still scrolls", async ({ page }) => {
+    await page.goto("/en");
+    const canvas = page.getByTestId("particles");
+    await expect(canvas).toHaveAttribute("data-state", "running");
+    const session = await page.context().newCDPSession(page);
+    const touch = (type: "touchStart" | "touchMove" | "touchEnd", y?: number) =>
+      session.send("Input.dispatchTouchEvent", {
+        type,
+        touchPoints: y === undefined ? [] : [{ x: 187, y }],
+      });
+    const scrollY = () => page.evaluate(() => window.scrollY);
+    const selection = () => page.evaluate(() => document.documentElement.style.userSelect);
+
+    await touch("touchStart", 260);
+    await expect(canvas).toHaveAttribute("data-lens", "on");
+    expect(await selection()).toBe("none");
+    for (const y of [220, 180, 140]) await touch("touchMove", y);
+    expect(await scrollY()).toBe(0);
+    await touch("touchEnd");
+    await expect(canvas).toHaveAttribute("data-lens", "off");
+    expect(await selection()).toBe("");
+
+    await touch("touchStart", 260);
+    for (const y of [220, 180, 140, 100]) await touch("touchMove", y);
+    await touch("touchEnd");
+    await expect.poll(scrollY).toBeGreaterThan(0);
+    await expect(canvas).toHaveAttribute("data-lens", "off");
+  });
+});
