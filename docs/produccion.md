@@ -42,4 +42,10 @@ Si un cambio agrega un paso, se anota aquí en el mismo commit.
 
 ## Pendiente
 
-Nada por ahora.
+- [ ] **Antes de pasar `test` a `main`** (`portfolio`): `localfino.com` todavía no abre (el
+      dominio no resuelve). Apuntarlo al sitio de Localfino.
+  - Comprobar: https://localfino.com abre.
+  - Deshacer: quitar `url` de Localfino en `src/content/projects.ts`.
+- [ ] **Antes de pasar `test` a `main`** (`home-hero`): sustituir la silueta por la foto.
+  - Comprobar: en web-test, la lente del retrato muestra la foto.
+  - Deshacer: volver a la silueta.

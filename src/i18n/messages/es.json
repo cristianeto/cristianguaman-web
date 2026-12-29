@@ -30,5 +30,12 @@
         "answer": "código limpio, rápido y que puedes mantener"
       }
     }
+  },
+  "Portfolio": {
+    "kicker": "portafolio",
+    "title": "Proyectos",
+    "problem": "Problema",
+    "solution": "Solución",
+    "visit": "Visitar {site}"
   }
 }
