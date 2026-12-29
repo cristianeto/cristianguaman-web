@@ -1,5 +1,7 @@
 export const profile = {
   name: "Cristian Guamán",
+  firstName: "Cristian",
+  lastName: "Guamán",
   /** Short mark shown in the header. */
   mark: "cg",
   repositoryUrl: "https://github.com/cristianeto/cristianguaman-web",

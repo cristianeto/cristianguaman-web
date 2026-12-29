@@ -1,10 +1,7 @@
 {
   "Meta": {
     "title": "Cristian Guamán · Ingeniero de Software",
-    "description": "Sitio en construcción"
-  },
-  "Home": {
-    "title": "Sitio en construcción"
+    "description": "Convierto tu idea o tu problema en software que funciona: sitios, sistemas e integraciones."
   },
   "Header": {
     "home": "Cristian Guamán, inicio",
@@ -14,5 +11,24 @@
   "Footer": {
     "role": "Ingeniero de Software",
     "source": "Código de esta web"
+  },
+  "Hero": {
+    "hello": "> hola, soy",
+    "role": "Ingeniero de Software",
+    "lead": "Convierto tu idea o tu problema en <strong>software que funciona</strong>: sitios, sistemas e integraciones, pensados para quien los usa.",
+    "terminal": {
+      "help": {
+        "command": "$ cristian --ayudar-con",
+        "answer": "tu página web · tu sistema interno · tus integraciones"
+      },
+      "when": {
+        "command": "$ cristian --cuando-llamarme",
+        "answer": "haces tareas a mano que un sistema podría hacer"
+      },
+      "delivers": {
+        "command": "$ cristian --entrega",
+        "answer": "código limpio, rápido y que puedes mantener"
+      }
+    }
   }
 }
