@@ -15,7 +15,6 @@ export type ShapeName =
   | "browser"
   | "app"
   | "nodes"
-  | "speed"
   | "layers"
   | "steps";
 

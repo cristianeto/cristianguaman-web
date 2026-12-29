@@ -136,3 +136,9 @@
     }
   }
 }
+
+/* One version per audience; see lib/audience.ts. */
+html:not([data-audience="recruiter"]) [data-for="recruiter"],
+html[data-audience="recruiter"] [data-for="client"] {
+  display: none !important;
+}

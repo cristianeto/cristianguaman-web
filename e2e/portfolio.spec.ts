@@ -6,7 +6,7 @@ test.describe("without JavaScript", () => {
   test("every project is readable", async ({ page }) => {
     await page.goto("/es");
 
-    for (const text of ["Las clínicas agendan", "protocolo Teltonika", "universidad ecuatoriana"]) {
+    for (const text of ["Citas anotadas", "No saber dónde está", "profesores de una universidad"]) {
       await expect(page.getByText(text)).toBeVisible();
     }
   });
@@ -21,8 +21,8 @@ test("the section is called Portfolio and shows one detail at a time", async ({ 
   await localfino.focus();
 
   await expect(localfino).toHaveAttribute("aria-pressed", "true");
-  await expect(page.getByText("a calendar per stylist")).toBeVisible();
-  await expect(page.getByText("Clinics book")).toBeHidden();
+  await expect(page.getByText("Booking is online")).toBeVisible();
+  await expect(page.getByText("Appointments written down")).toBeHidden();
   await expect(page.locator('[data-card][data-front="true"]')).toContainText("Localfino");
 });
 

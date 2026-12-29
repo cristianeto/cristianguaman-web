@@ -17,11 +17,11 @@ test("the terminal types for sighted visitors and gives screen readers the whole
   page,
 }) => {
   await page.goto("/en");
-  const terminal = page.getByTestId("terminal");
+  const terminal = page.getByTestId("terminal").first();
 
   await expect(terminal).toContainText("--help-with");
   await expect(terminal.getByText("clean, fast code you can maintain")).toBeHidden();
-  await expect(page.locator(".sr-only").filter({ hasText: "--delivers" })).toContainText(
+  await expect(page.locator(".sr-only").filter({ hasText: "--delivers" }).first()).toContainText(
     "clean, fast code you can maintain",
   );
 });
@@ -33,7 +33,7 @@ test.describe("reduced motion", () => {
     await page.goto("/en");
 
     for (const command of ["--help-with", "--when-to-call", "--delivers"]) {
-      await expect(page.getByTestId("terminal").getByText(command)).toBeVisible();
+      await expect(page.getByTestId("terminal").first().getByText(command)).toBeVisible();
     }
     await expect(page.getByTestId("particles")).toHaveAttribute("data-state", "still");
   });

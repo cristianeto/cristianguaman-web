@@ -12,7 +12,13 @@ test("switching language keeps the page and is remembered", async ({ page }) => 
 
 test("header and footer work with the keyboard", async ({ page }) => {
   await page.goto("/en");
-  for (const name of ["Cristian Guamán, home", "Español", "English"]) {
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Cristian Guamán, home" })).toBeFocused();
+  for (const name of ["Client", "Recruiter"]) {
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("button", { name, exact: true })).toBeFocused();
+  }
+  for (const name of ["Español", "English"]) {
     await page.keyboard.press("Tab");
     await expect(page.getByRole("link", { name })).toBeFocused();
   }
@@ -21,9 +27,17 @@ test("header and footer work with the keyboard", async ({ page }) => {
   await page.keyboard.press("Enter");
   await expect(page.locator("html")).toHaveClass(/\blight\b/);
   // The projects and services come between the header and the footer.
+  // Then the audience buttons of the hero.
+  for (const name of ["I'm a client", "I'm recruiting"]) {
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("button", { name })).toBeFocused();
+  }
   await page.keyboard.press("Tab");
   await expect(page.locator("#work").getByRole("button", { name: "Pause" })).toBeFocused();
-  await page.getByRole("button", { name: /Architecture/ }).focus();
+  await page
+    .locator('#services [data-for="client"]')
+    .getByRole("button", { name: /Systems/ })
+    .focus();
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "GitHub" })).toBeFocused();
 });

@@ -70,7 +70,7 @@ export function ServicePanels({
               data-open={active}
               className={cn(
                 "bg-card relative overflow-hidden rounded-2xl border ease-in-out motion-safe:transition-[flex-grow,border-color] motion-safe:duration-700",
-                active ? "border-brand xl:flex-[4.6_1_0]" : "min-h-19 xl:min-w-0 xl:flex-[1_1_0]",
+                active ? "border-brand xl:flex-[3.4_1_0]" : "min-h-19 xl:min-w-0 xl:flex-[1_1_0]",
               )}
               onPointerEnter={(event) => event.pointerType === "mouse" && choose()}
               onPointerLeave={(event) => event.pointerType === "mouse" && setHeld(false)}
@@ -135,12 +135,12 @@ export function ServicePanels({
                 <ServiceDetail service={service} locale={locale} />
               </div>
 
-              {active && advances && !paused && (
+              {active && inView && advances && !paused && (
                 <div
                   data-testid="progress"
                   aria-hidden="true"
                   className="bg-brand animate-progress absolute bottom-0 left-0 h-1 w-full origin-left"
-                  style={{ animationPlayState: held || !inView ? "paused" : "running" }}
+                  style={{ animationPlayState: held ? "paused" : "running" }}
                   onAnimationEnd={() => setOpen((i + 1) % services.length)}
                 />
               )}

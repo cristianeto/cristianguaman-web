@@ -90,26 +90,6 @@ function nodes(g: CanvasRenderingContext2D) {
   for (const point of around) dot(g, point, 30);
 }
 
-/** A speed gauge at full score. */
-function speed(g: CanvasRenderingContext2D) {
-  const arc = (to: number, shade: number) => {
-    g.strokeStyle = gray(shade);
-    g.lineWidth = 30;
-    g.beginPath();
-    g.arc(200, 290, 155, Math.PI, Math.PI * to);
-    g.stroke();
-  };
-  arc(2, 100);
-  arc(1.82, 255);
-  g.lineWidth = 14;
-  line(g, [200, 290], [290, 195]);
-  dot(g, [200, 290], 24);
-  g.font = "700 62px monospace";
-  g.textAlign = "center";
-  g.fillStyle = gray(220);
-  g.fillText("100", 200, 380);
-}
-
 function layers(g: CanvasRenderingContext2D) {
   for (const [y, shade] of [
     [325, 110],
@@ -137,4 +117,4 @@ function steps(g: CanvasRenderingContext2D) {
   });
 }
 
-export const SERVICE_SHAPES = { ai, browser, app, nodes, speed, layers, steps };
+export const SERVICE_SHAPES = { ai, browser, app, nodes, layers, steps };

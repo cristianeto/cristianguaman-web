@@ -1,17 +1,39 @@
 import { useTranslations } from "next-intl";
+import type { ReactNode } from "react";
 
+import { AudienceSwitch } from "@/components/layout/audience-switch";
 import { profile } from "@/content/profile";
 
 import { Terminal } from "./terminal";
 
-const TERMINAL_ENTRIES = ["help", "when", "delivers"] as const;
+const CLIENT_ENTRIES = ["help", "when", "delivers"] as const;
+const RECRUITER_ENTRIES = ["stack", "experience"] as const;
 
 export function Hero() {
   const t = useTranslations("Hero");
-  const entries = TERMINAL_ENTRIES.map((key) => ({
-    command: t(`terminal.${key}.command`),
-    answer: t(`terminal.${key}.answer`),
-  }));
+  const rich = {
+    strong: (chunks: ReactNode) => (
+      <strong className="text-foreground font-medium">{chunks}</strong>
+    ),
+  };
+  const versions = [
+    {
+      audience: "client",
+      lead: t.rich("lead", rich),
+      entries: CLIENT_ENTRIES.map((key) => ({
+        command: t(`terminal.${key}.command`),
+        answer: t(`terminal.${key}.answer`),
+      })),
+    },
+    {
+      audience: "recruiter",
+      lead: t.rich("recruiterLead", rich),
+      entries: RECRUITER_ENTRIES.map((key) => ({
+        command: t(`recruiterTerminal.${key}.command`),
+        answer: t(`recruiterTerminal.${key}.answer`),
+      })),
+    },
+  ];
 
   return (
     // On narrow screens the text sits below the portrait and covers it while scrolling.
@@ -28,12 +50,21 @@ export function Hero() {
         <p className="text-muted-foreground mt-4 font-mono text-[clamp(14px,1.35vw,19px)] leading-snug font-medium">
           {t("ai")}
         </p>
-        <p className="text-muted-foreground mt-6 max-w-[44ch] text-[clamp(17px,1.4vw,21px)]">
-          {t.rich("lead", {
-            strong: (chunks) => <strong className="text-foreground font-medium">{chunks}</strong>,
-          })}
-        </p>
-        <Terminal entries={entries} />
+        {versions.map(({ audience, lead }) => (
+          <p
+            key={audience}
+            data-for={audience}
+            className="text-muted-foreground mt-6 max-w-[44ch] text-[clamp(17px,1.4vw,21px)]"
+          >
+            {lead}
+          </p>
+        ))}
+        <AudienceSwitch large className="mt-6" />
+        {versions.map(({ audience, entries }) => (
+          <div key={audience} data-for={audience}>
+            <Terminal entries={entries} />
+          </div>
+        ))}
       </div>
     </section>
   );

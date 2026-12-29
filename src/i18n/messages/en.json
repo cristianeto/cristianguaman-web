@@ -30,7 +30,18 @@
         "answer": "clean, fast code you can maintain"
       }
     },
-    "ai": "+ Applied AI: assistants, agents and automation"
+    "ai": "+ Applied AI: assistants, agents and automation",
+    "recruiterLead": "Over 8 years building systems that talk to each other: <strong>APIs, real-time data and applied AI</strong>.",
+    "recruiterTerminal": {
+      "stack": {
+        "command": "$ cristian --stack",
+        "answer": "Angular · React · .NET · Java · Node.js · AWS"
+      },
+      "experience": {
+        "command": "$ cristian --experience",
+        "answer": "8+ years · own products and client work"
+      }
+    }
   },
   "Portfolio": {
     "kicker": "work",
@@ -39,13 +50,20 @@
     "solution": "Solution",
     "visit": "Visit {site}",
     "pause": "Pause",
-    "resume": "Resume"
+    "resume": "Resume",
+    "before": "Before",
+    "after": "Now"
   },
   "Services": {
     "kicker": "how I help",
     "title": "What can I do for you?",
     "pause": "Pause",
-    "resume": "Resume"
+    "resume": "Resume",
+    "also": "Already have a system? I fix those too.",
+    "skills": {
+      "kicker": "what I do",
+      "title": "Full stack, end to end"
+    }
   },
   "Process": {
     "kicker": "how I work",
@@ -67,6 +85,17 @@
         "title": "I ship",
         "text": "On your domain, with support at launch."
       }
+    }
+  },
+  "Audience": {
+    "label": "Who this site is for",
+    "client": {
+      "long": "I'm a client",
+      "short": "Client"
+    },
+    "recruiter": {
+      "long": "I'm recruiting",
+      "short": "Recruiter"
     }
   }
 }
