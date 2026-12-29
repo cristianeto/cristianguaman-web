@@ -27,7 +27,8 @@ duda, la solución más simple que se vea y se sienta muy bien.
   misma carpeta.
 - Antes de programar: propuesta y tareas aprobadas por Cristian.
 - Una rama por change (`feat/<tema>`, `fix/<tema>`, `chore/<tema>`), desde `main`,
-  con PR hacia `main`. Vercel crea una vista previa por PR y publica `main`.
+  con PR hacia `main`. El hospedaje crea una vista previa por PR y publica `main`
+  (Vercel hasta el change `cloudflare-hosting`; después Cloudflare).
   El primer commit del repositorio va directo en `main`.
 - **Ningún commit, push, PR ni despliegue sin orden expresa.** Una orden no cubre
   el paso siguiente. El merge lo hace siempre Cristian; Claude nunca hace merge.
@@ -35,6 +36,8 @@ duda, la solución más simple que se vea y se sienta muy bien.
   Sin línea `Co-Authored-By` y sin "Generated with Claude Code".
 - Si un cambio exige un paso a mano (variable, secreto, dominio, panel), se anota en
   `docs/produccion.md` en el mismo commit. Antes de publicar, leerlo completo.
+- Al cerrar un hito del plan (cada fila de `docs/plan.md`), correr `/security-review`
+  antes de abrir el PR. No se da por cerrado ni se publica con hallazgos abiertos.
 - Al cerrar un change, actualizar `docs/plan.md`.
 
 ## Arquitectura

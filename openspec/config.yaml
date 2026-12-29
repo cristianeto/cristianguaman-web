@@ -10,7 +10,11 @@ context: |
   Stack: Next.js (App Router, TypeScript estricto), React, shadcn/ui sobre Tailwind CSS y Base UI (estilo
   base-nova, iconos lucide, componentes en src/components/ui/), next-intl (rutas /es y
   /en; inglés si el navegador pide otro idioma), Motion para animaciones, pnpm, ESLint, Prettier,
-  Vitest, Playwright con axe, GitHub Actions y Vercel. Repositorio público.
+  Vitest, Playwright con axe, GitHub Actions. Hospedaje: Cloudflare Workers con OpenNext (@opennextjs/cloudflare),
+  porque el plan Hobby de Vercel no permite uso comercial; Vercel solo hasta el change
+  cloudflare-hosting. Sin APIs propias de Cloudflare en las secciones. proxy.ts en OpenNext es
+  experimental: probarlo, y si falla usar middleware.ts. OpenNext no es del todo compatible con
+  Windows: lo publicado lo compila Cloudflare (Workers Builds). Repositorio público.
   Diseño aprobado ("Sistema vivo", enlace en mockups.md, ver CLAUDE.md): fondo #07090a, texto
   #eef3ea, acento #b6f23c (en claro #3d6b08 sobre #f4f6ee), Space Grotesk y JetBrains Mono.
   Un solo canvas de partículas fijo (retrato y una figura por sección), terminal que escribe,
@@ -18,8 +22,8 @@ context: |
   movimiento. Orden: portada, portafolio, cómo te ayudo, cómo trabajo, sobre mí, blog, contacto.
 
   Sin base de datos, panel ni autenticación: el contenido es TypeScript y MDX en el repositorio.
-  Contacto: Server Action con validación Zod, honeypot y correo con Resend; BotID o rate
-  limiting solo si aparece spam.
+  Contacto: Server Action con validación Zod, honeypot y correo con Resend; Turnstile o rate
+  limiting de Cloudflare solo si aparece spam.
 
   Arquitectura por secciones: src/app/[locale], features/<seccion>, components, content, i18n
   y lib, con dependencias en un solo sentido y sin imports entre secciones (comprobado con ESLint).
@@ -36,4 +40,5 @@ rules:
     - Crearlo solo si hay una decisión real que tomar; ser breve.
   tasks:
     - Cada tarea dice cómo se comprueba.
+    - La última tarea de cada change es correr /security-review y no dejar hallazgos abiertos.
     - Si hay un paso a mano en producción, incluir la tarea de anotarlo en docs/produccion.md.

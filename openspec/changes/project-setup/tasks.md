@@ -21,5 +21,7 @@
 
 ## 4. Publicación (cada paso, con orden expresa)
 
-- [ ] 4.1 Crear el repositorio público y subir `main`; el CI queda en verde
-- [ ] 4.2 Conectar Vercel y anotar los pasos en `docs/produccion.md`; la URL publicada abre
+- [x] 4.1 Crear el repositorio público y subir `main`; el CI queda en verde
+- [x] 4.2 Conectar Vercel y anotar los pasos en `docs/produccion.md`; la URL publicada abre
+
+Sin `/security-review` en este change: Cristian decidió omitirlo (28/12/2026).
