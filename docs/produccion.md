@@ -13,8 +13,22 @@ Si un cambio agrega un paso, se anota aquí en el mismo commit.
     cada PR crea una vista previa.
   - Deshacer: en Vercel, Settings del proyecto → Git → Disconnect (o borrar el proyecto).
 
+- [x] 28/12/2026. **Publicar en Cloudflare** (`cloudflare-hosting`): cuenta
+      `CristianGuamanWeb` → Workers y Pages → Crear → importar el repositorio. Nombre
+      `cristianguaman-web`, compilación `pnpm cf:build`, despliegue `pnpm cf:deploy`, vista
+      previa `pnpm cf:upload`, compilaciones de vista previa activadas, sin Cloudflare
+      Access y sin variables.
+  - La app de GitHub «Cloudflare Workers and Pages» debe tener acceso al repositorio
+    (github.com/settings/installations → Configure → Select repositories). Sin él, Cloudflare
+    muestra «desconectado de tu cuenta de Git» y los push no compilan.
+  - Comprobar: https://cristianguaman-web.cristianguamanweb.workers.dev abre. En Dominios,
+    las URL de producción y de vista previa deben estar activadas.
+  - Deshacer: en el Worker, Configuración → desconectar el repositorio (o borrar el Worker).
+
 ## Pendiente
 
-- [ ] Mover el sitio a Cloudflare (`cloudflare-hosting`), antes de publicar los servicios
-      freelance: el plan Hobby de Vercel es para uso no comercial. Los pasos exactos se
-      anotan en ese change. Al final, borrar el proyecto de Vercel.
+- [ ] **Borrar el proyecto de Vercel**, antes de publicar los servicios freelance: el plan
+      Hobby es para uso no comercial. En Vercel: proyecto → Settings → General → Delete
+      Project.
+  - Comprobar: https://cristianguaman-web.vercel.app deja de abrir.
+  - Deshacer: volver a importar el repositorio (ver «Conectar Vercel»).

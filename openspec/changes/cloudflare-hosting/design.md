@@ -19,6 +19,7 @@ OpenNext con Workers Builds.
 - **`account_id` en `wrangler.jsonc`** (no es secreto), para no publicar en otra cuenta.
 - **Prueba de `proxy.ts`**: uno mínimo que añade una cabecera, comprobado en la vista
   previa y retirado. Si falla, `design-and-languages` usa `middleware.ts`.
+  Resultado (28/12/2026): funciona en Cloudflare; se usa `proxy.ts`.
 
 ## Risks / Trade-offs
 
