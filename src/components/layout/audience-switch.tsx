@@ -44,6 +44,8 @@ export function AudienceSwitch({
           key={option}
           type="button"
           aria-pressed={audience === option}
+          data-track="audience"
+          data-track-value={option}
           onClick={() => chooseAudience(option)}
           className={cn(
             "aria-pressed:bg-primary aria-pressed:text-primary-foreground focus-visible:outline-brand rounded-full font-medium focus-visible:outline-2 tap-y press not-aria-pressed:hover:bg-muted",

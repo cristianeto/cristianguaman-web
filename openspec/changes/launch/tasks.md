@@ -19,8 +19,11 @@
 
 ## 4. Comprobar en `web-test`
 
-- [ ] 4.1 Cabecera `noindex`, `robots.txt`, sitemap y 404 con `curl`
-- [ ] 4.2 Lighthouse (SEO, rendimiento y accesibilidad) en móvil; anotar los resultados
+- [x] 4.1 Cabecera `noindex`, `robots.txt`, sitemap y 404 con `curl`
+- [x] 4.2 Lighthouse (SEO, rendimiento y accesibilidad) en móvil; anotar los resultados
+
+      web-test, móvil, 30/12/2026: rendimiento 59 (LCP 4,3 s, TBT 1.510 ms), accesibilidad 100,
+      buenas prácticas 100, SEO 66 (solo por el `noindex` del ambiente de pruebas).
 
 ## 5. Cierre
 

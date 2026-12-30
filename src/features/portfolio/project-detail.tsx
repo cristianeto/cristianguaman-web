@@ -55,6 +55,8 @@ export function ProjectDetail({ project, locale }: { project: Project; locale: L
       {project.url && (
         <a
           href={project.url}
+          data-track="project_visit"
+          data-track-value={new URL(project.url).host}
           target="_blank"
           rel="noopener noreferrer"
           className="tap-y text-brand mt-4 inline-block underline underline-offset-4"

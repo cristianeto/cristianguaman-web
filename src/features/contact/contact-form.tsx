@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useActionState, useEffect, useRef, useState, useSyncExternalStore } from "react";
 
+import { track } from "@/lib/analytics";
 import { readAudience, watchAudience } from "@/lib/audience";
 import { cn } from "@/lib/utils";
 
@@ -39,6 +40,11 @@ export function ContactForm({ email }: { email: string }) {
     if (state.status === "invalid") {
       form.current?.querySelector<HTMLElement>("[aria-invalid=true]")?.focus();
     }
+  }, [state]);
+
+  // That it was sent, never what it says.
+  useEffect(() => {
+    if (state.status === "sent") track("contact_sent");
   }, [state]);
 
   const left = MESSAGE_LIMIT - message.length;

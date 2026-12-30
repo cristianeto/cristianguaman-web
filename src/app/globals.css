@@ -39,7 +39,9 @@
 
 /* "Sistema vivo" palette. --primary is the lime fill; --brand is the accent for text and
    focus, darker on light so it keeps WCAG AA contrast. */
-:root {
+/* `.theme-inverse` gives an element the colours of the other theme, to make it stand out. */
+:root,
+.dark .theme-inverse {
   --background: #f4f6ee;
   --foreground: #10150f;
   --card: #ffffff;
@@ -63,7 +65,8 @@
   --radius: 0.875rem;
 }
 
-.dark {
+.dark,
+:root:not(.dark) .theme-inverse {
   --background: #07090a;
   --foreground: #eef3ea;
   --card: #0e1311;

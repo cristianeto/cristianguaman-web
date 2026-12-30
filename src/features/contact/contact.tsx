@@ -35,6 +35,8 @@ export function Contact() {
             <li key={url}>
               <a
                 href={url}
+                data-track="contact_link"
+                data-track-value={external ? label : "email"}
                 {...(external && { target: "_blank", rel: "noreferrer" })}
                 className="tap-y border-brand hover:text-brand border-b pb-0.5 break-all"
               >

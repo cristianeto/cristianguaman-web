@@ -77,3 +77,11 @@ Si un cambio agrega un paso, se anota aquí en el mismo commit.
 Si cambian el nombre, el cargo o las
 áreas de trabajo, regenerar las imágenes para compartir con
 `node scripts/share-images.mjs`.
+- [ ] **Google Analytics** (`analytics`); sin esto el sitio no pregunta ni mide:
+  1. analytics.google.com → crear propiedad y flujo web con la dirección oficial → copiar el
+     identificador `G-`.
+  2. Ponerlo en `ANALYTICS_ID` de `src/lib/analytics.ts` (es público).
+  3. En la propiedad: retención de datos 14 meses y Google Signals apagado.
+  4. Revisar el texto de la página de privacidad (es un borrador, no asesoría legal).
+  - Comprobar: en producción, aceptar el aviso y verse en el informe «Tiempo real».
+  - Deshacer: dejar `ANALYTICS_ID` vacío.

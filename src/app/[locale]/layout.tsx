@@ -4,8 +4,10 @@ import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 
+import { Analytics } from "@/components/layout/analytics";
 import { AudienceScript } from "@/components/layout/audience-script";
 import { BackToTop } from "@/components/layout/back-to-top";
+import { ConsentBanner } from "@/components/layout/consent-banner";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { ThemeProvider } from "@/components/layout/theme-provider";
@@ -50,6 +52,9 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
             >
               {t("skip")}
             </a>
+            {/* Early in the page, so the keyboard reaches the question first. */}
+            <ConsentBanner />
+            <Analytics />
             <SiteHeader />
             {children}
             <SiteFooter />
