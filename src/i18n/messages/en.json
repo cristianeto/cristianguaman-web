@@ -1,7 +1,9 @@
 {
   "Meta": {
     "title": "Cristian Guamán · Software Engineer",
-    "description": "I turn your idea or your problem into software that works: websites, systems and integrations."
+    "description": "Software engineer with 8+ years in .NET Core, Java, Node.js, Angular, React and AWS. See my projects and experience.",
+    "areas": "Backend · Frontend · AI · Architecture",
+    "imageAlt": "Cristian Guamán, Software Engineer"
   },
   "Header": {
     "home": "Cristian Guamán, home",
@@ -164,5 +166,11 @@
         "message": "Write your message."
       }
     }
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "command": "cd /that-page",
+    "error": "bash: no such page (404)",
+    "home": "Back to home"
   }
 }
