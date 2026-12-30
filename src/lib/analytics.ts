@@ -6,7 +6,7 @@ import { SITE_HOST } from "@/lib/site";
  * The "G-" identifier of the property: public, so it goes here. While it is empty nothing is asked
  * or measured. The variable is for tests and for trying it locally.
  */
-export const ANALYTICS_ID: string = process.env.NEXT_PUBLIC_GA_ID || "";
+export const ANALYTICS_ID: string = process.env.NEXT_PUBLIC_GA_ID || "G-2HDCTK7L56";
 
 type AnalyticsWindow = Window &
   Record<`ga-disable-${string}`, boolean> & {
