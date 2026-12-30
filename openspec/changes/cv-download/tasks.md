@@ -19,4 +19,4 @@
 ## 4. Cierre
 
 - [x] 4.1 Actualizar `docs/plan.md`
-- [ ] 4.2 Correr `/security-review` y no dejar hallazgos abiertos
+- [x] 4.2 Correr `/security-review` y no dejar hallazgos abiertos
