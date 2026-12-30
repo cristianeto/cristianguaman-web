@@ -1,4 +1,4 @@
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
 import { AudienceSwitch } from "@/components/layout/audience-switch";
@@ -11,6 +11,7 @@ const RECRUITER_ENTRIES = ["stack", "experience"] as const;
 
 export function Hero() {
   const t = useTranslations("Hero");
+  const locale = useLocale();
   const rich = {
     strong: (chunks: ReactNode) => (
       <strong className="text-foreground font-medium">{chunks}</strong>
@@ -60,7 +61,20 @@ export function Hero() {
             {lead}
           </p>
         ))}
-        <AudienceSwitch large className="mt-6 self-start max-sm:mt-5 short:mt-3" />
+        <div className="mt-6 flex flex-wrap items-center gap-3 max-sm:mt-5 short:mt-3">
+          <AudienceSwitch large />
+          <a
+            data-for="recruiter"
+            href={`/cv/cristian-guaman-cv-${locale}.pdf`}
+            download
+            data-track="cv_download"
+            data-track-value={locale}
+            className="press border-brand text-brand hover:bg-muted focus-visible:outline-brand inline-flex items-center gap-2 rounded-full border px-5 py-3 font-medium focus-visible:outline-2"
+          >
+            <span aria-hidden="true">↓</span>
+            {t("cv")}
+          </a>
+        </div>
         {versions.map(({ audience, entries }) => (
           <div key={audience} data-for={audience} className="max-sm:order-2">
             <Terminal entries={entries} />

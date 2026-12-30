@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const SITE = "https://web.cristianguaman.workers.dev";
+const SITE = "https://cristianguaman.dev";
 
 test("search engines get the sitemap, robots, canonical address and languages", async ({
   page,
@@ -23,6 +23,19 @@ test("only the official address can be indexed", async ({ request }) => {
   const official = await request.get("/es", { headers: { host: new URL(SITE).host } });
   expect(official.status()).toBe(200);
   expect(official.headers()["x-robots-tag"]).toBeUndefined();
+});
+
+test("the old address sends visitors to the same page of the domain", async ({ request }) => {
+  const headers = { host: "web.cristianguaman.workers.dev" };
+  for (const path of ["/es/privacy?from=cv", "//example.com/x"]) {
+    const moved = await request.get(`http://localhost:3100${path}`, { headers, maxRedirects: 0 });
+    const target = new URL(moved.headers()["location"]!, SITE);
+    expect(target.host).toBe(new URL(SITE).host);
+    if (path.startsWith("/es")) {
+      expect(moved.status()).toBe(301);
+      expect(target.pathname + target.search).toBe(path);
+    }
+  }
 });
 
 test("each language has its own preview to share", async ({ page, request }) => {

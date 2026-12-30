@@ -67,10 +67,12 @@ Si un cambio agrega un paso, se anota aquí en el mismo commit.
       verificarla por DNS en Cloudflare y enviar `sitemap.xml`.
   - Comprobar: el sitemap aparece como «Correcto».
   - Deshacer: quitar la propiedad.
-- [ ] **Cambiar al dominio propio** (`launch`), tentativo `cristianguaman.dev`:
-  1. Cambiar `SITE_URL` en `src/lib/site.ts` y en `e2e/seo.spec.ts`.
-  2. Cloudflare → Worker `web` → Dominios → añadir el dominio.
-  3. Regla de redirección 301 de `web.cristianguaman.workers.dev` al dominio.
+- [ ] **Cambiar al dominio propio** (`launch`): `cristianguaman.dev`, comprado el 30/12/2026.
+  1. Cloudflare → Worker `web` → Dominios y rutas → añadir `cristianguaman.dev`.
+  2. Cuando abra, publicar en `main` el cambio de `SITE_URL` (no antes: la canónica apuntaría a un
+     dominio que no responde).
+  3. Regla de redirección 301 de `www.cristianguaman.dev` al dominio. La de
+     `web.cristianguaman.workers.dev` la hace el código (`src/proxy.ts`).
   - Comprobar: el dominio responde sin `X-Robots-Tag` y la canónica lo nombra.
   - Deshacer: restaurar `SITE_URL` y quitar el dominio y la redirección.
 
@@ -86,3 +88,7 @@ Si cambian el nombre, el cargo o las
   4. Revisar el texto de la página de privacidad (es un borrador, no asesoría legal).
   - Comprobar: en producción, aceptar el aviso y verse en el informe «Tiempo real».
   - Deshacer: dejar `ANALYTICS_ID` vacío.
+- [ ] **Correo del dominio** (`domain-email`), aplazado por Cristian (30/12/2026): activar una
+      dirección con el dominio propio. El proveedor se elige cuando se haga.
+  - Comprobar: recibir un correo en esa dirección y responderlo desde ella.
+  - Deshacer: desactivarlo y borrar sus registros DNS.

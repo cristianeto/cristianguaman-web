@@ -50,7 +50,7 @@ export function AudienceSwitch({
           className={cn(
             "aria-pressed:bg-primary aria-pressed:text-primary-foreground focus-visible:outline-brand rounded-full font-medium focus-visible:outline-2 tap-y press not-aria-pressed:hover:bg-muted",
             large
-              ? "px-5 py-2.5 text-base"
+              ? "px-5 py-2.5 text-base max-[359px]:px-3"
               : "px-3 py-1 text-xs lg:px-4 lg:py-2 lg:text-[15px] lg:leading-5",
           )}
         >
