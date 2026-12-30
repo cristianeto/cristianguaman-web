@@ -82,9 +82,9 @@ Si un cambio agrega un paso, se anota aquí en el mismo commit.
 Si cambian el nombre, el cargo o las
 áreas de trabajo, regenerar las imágenes para compartir con
 `node scripts/share-images.mjs`.
-- [ ] **Google Analytics** (`analytics`). Creado el 30/12/2026: cuenta «Cristian Guamán», propiedad
+- [x] **Google Analytics** (`analytics`), 30/12/2026. Creado el 30/12/2026: cuenta «Cristian Guamán», propiedad
   `cristianguaman.dev`, identificador ya en el código y medición mejorada con vistas,
-  desplazamientos y formularios. Faltan los pasos 3 (retención y Signals), 4 y comprobar:
+  desplazamientos y formularios. Retención en 14 meses, Signals apagado y visita vista en «Tiempo real»; queda el paso 4:
   1. Hecho: propiedad y flujo web creados.
   2. Hecho: identificador en `ANALYTICS_ID` de `src/lib/analytics.ts` (es público).
   3. En la propiedad: retención de datos 14 meses y Google Signals apagado. La «Medición
