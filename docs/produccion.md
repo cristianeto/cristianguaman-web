@@ -50,10 +50,12 @@ Si un cambio agrega un paso, se anota aquí en el mismo commit.
      `RESEND_API_KEY`. Igual en `web`.
   - Comprobar: enviar el formulario y recibir el correo (mirar también en spam).
   - Deshacer: borrar el secreto y revocar la clave en Resend.
-- [ ] **Antes de pasar `test` a `main`** (`portfolio`): `localfino.com` todavía no abre (el
-      dominio no resuelve). Apuntarlo al sitio de Localfino.
-  - Comprobar: https://localfino.com abre.
-  - Deshacer: quitar `url` de Localfino en `src/content/projects.ts`.
-- [ ] **Antes de pasar `test` a `main`** (`home-hero`): sustituir la silueta por la foto.
+- [ ] **Enlace a Localfino** (`portfolio`): quitado el 29/12/2026 porque el dominio no resolvía.
+      Cuando `localfino.com` abra, volver a poner `url: "https://localfino.com"` en
+      `src/content/projects.ts`.
+  - Comprobar: el portafolio muestra «Visitar localfino.com» y abre.
+  - Deshacer: quitar otra vez `url`.
+- [ ] **Foto del retrato** (`home-hero`): se publica con la silueta por decisión de Cristian
+      (29/12/2026); sustituirla por la foto cuando la tenga.
   - Comprobar: en web-test, la lente del retrato muestra la foto.
   - Deshacer: volver a la silueta.

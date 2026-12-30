@@ -66,9 +66,7 @@ test("it stops under the mouse and goes on when the mouse leaves", async ({ page
   expect(await still()).toBe(false);
 });
 
-test("Citiomed shows its screenshot and only the two authorised sites are linked", async ({
-  page,
-}) => {
+test("Citiomed shows its screenshot and only the site that opens is linked", async ({ page }) => {
   await page.goto("/en");
 
   const shot = page.locator("#work img");
@@ -79,7 +77,7 @@ test("Citiomed shows its screenshot and only the two authorised sites are linked
   const links = await page
     .locator("#work a")
     .evaluateAll((all) => all.map((link) => link.getAttribute("href")));
-  expect(links).toEqual(["https://citiomed.com", "https://localfino.com"]);
+  expect(links).toEqual(["https://citiomed.com"]);
 });
 
 test.describe("reduced motion", () => {
