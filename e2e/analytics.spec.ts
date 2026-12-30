@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 
-const SITE = "https://web.cristianguaman.workers.dev";
+const SITE = "https://cristianguaman.dev";
 
 // Unlike the other tests, these arrive without having answered.
 test.use({ storageState: { cookies: [], origins: [] } });
@@ -106,6 +106,8 @@ for (const [width, height] of [
 ]) {
   test(`the question leaves the hero buttons usable at ${width}x${height}`, async ({ page }) => {
     await page.setViewportSize({ width, height });
+    // Where the buttons stay: while the hero is still rising they pass behind the card.
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/es");
 
     const card = (await banner(page).boundingBox())!;
