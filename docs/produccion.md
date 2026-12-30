@@ -59,3 +59,21 @@ Si un cambio agrega un paso, se anota aquí en el mismo commit.
       (29/12/2026); sustituirla por la foto cuando la tenga.
   - Comprobar: en web-test, la lente del retrato muestra la foto.
   - Deshacer: volver a la silueta.
+- [ ] **Vista previa al compartir** (`launch`), tras publicar en `main`: en
+      linkedin.com/post-inspector pegar la dirección de `/es` y de `/en`.
+  - Comprobar: salen el título, la descripción y la imagen de cada idioma.
+  - Deshacer: nada; la herramienta solo vuelve a leer la página.
+- [ ] **Google Search Console** (`launch`), **cuando exista el dominio propio**: añadir la propiedad,
+      verificarla por DNS en Cloudflare y enviar `sitemap.xml`.
+  - Comprobar: el sitemap aparece como «Correcto».
+  - Deshacer: quitar la propiedad.
+- [ ] **Cambiar al dominio propio** (`launch`), tentativo `cristianguaman.dev`:
+  1. Cambiar `SITE_URL` en `src/lib/site.ts` y en `e2e/seo.spec.ts`.
+  2. Cloudflare → Worker `web` → Dominios → añadir el dominio.
+  3. Regla de redirección 301 de `web.cristianguaman.workers.dev` al dominio.
+  - Comprobar: el dominio responde sin `X-Robots-Tag` y la canónica lo nombra.
+  - Deshacer: restaurar `SITE_URL` y quitar el dominio y la redirección.
+
+Si cambian el nombre, el cargo o las
+áreas de trabajo, regenerar las imágenes para compartir con
+`node scripts/share-images.mjs`.
