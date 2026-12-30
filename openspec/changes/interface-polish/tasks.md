@@ -5,5 +5,5 @@
 
 ## 2. Cierre
 
-- [ ] 2.1 Actualizar `docs/plan.md`
-- [ ] 2.2 Correr `/security-review` y no dejar hallazgos abiertos
+- [x] 2.1 Actualizar `docs/plan.md`
+- [x] 2.2 Correr `/security-review` y no dejar hallazgos abiertos

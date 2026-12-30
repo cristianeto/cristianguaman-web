@@ -19,8 +19,11 @@ sin un `/security-review` sin hallazgos abiertos.
 | 11 | `about-experience` | Sobre mí, línea de tiempo y formación; la descarga del CV queda para después | Leer el perfil y la trayectoria | En curso |
 | 12 | `contact` | Formulario tipo terminal, correo y redes | Recibir un mensaje | En curso |
 | 13 | `header-nav` | Menú del encabezado y botón «Hablemos» | Saltar a cada sección | En curso |
-| 14 | `blog` | Artículos en MDX | Publicar un artículo | Pendiente |
-| 15 | `launch` | SEO, Open Graph, sitemap, Lighthouse y dominio | Compartir el enlace real | Pendiente |
+| 14 | `back-to-top` | Flecha de partículas para volver arriba | No desplazarse de vuelta | En curso |
+| 15 | `interface-polish` | Zonas de toque, pulsación, líneas y sombras del portafolio | Tocar y leer con comodidad | En curso |
+| 16 | `phone-menu` | Menú tipo terminal, sección actual y saltar al contenido | Navegar desde el teléfono | En curso |
+| 17 | `blog` | Artículos en MDX | Publicar un artículo | Pendiente |
+| 18 | `launch` | SEO, Open Graph, sitemap, Lighthouse y dominio | Compartir el enlace real | Pendiente |
 
 El orden en la página es: portada, portafolio, cómo te ayudo, cómo trabajo, sobre mí,
 contacto; el blog, cuando exista, irá antes del contacto.
