@@ -27,6 +27,7 @@ sin un `/security-review` sin hallazgos abiertos.
 | 19 | `launch` | SEO, Open Graph, sitemap, Lighthouse y dominio | Compartir el enlace real | En curso |
 | 20 | `analytics` | Aviso de consentimiento, Google Analytics y privacidad | Saber si el enlace funciona | En curso |
 | 21 | `domain-email` | Activar el correo del dominio propio (paso a mano, sin código) | Escribir y recibir desde el dominio | Pendiente, aplazado |
+| 22 | `cv-download` | Botón en la portada para descargar el CV en cada idioma | Que el reclutador se lo lleve | En curso |
 
 El orden en la página es: portada, portafolio, cómo te ayudo, cómo trabajo, sobre mí,
 contacto; el blog, cuando exista, irá antes del contacto.

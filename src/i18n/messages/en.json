@@ -50,6 +50,7 @@
         "answer": "clean, fast code you can maintain"
       }
     },
+    "cv": "Download CV",
     "ai": "+ Applied AI: assistants, agents and automation",
     "recruiterLead": "Over 8 years building systems that talk to each other: <strong>APIs, real-time data and applied AI</strong>.",
     "recruiterTerminal": {
@@ -196,7 +197,7 @@
       {
         "title": "Measuring, only if you accept",
         "paragraphs": [
-          "If you accept, Google Analytics (Google) records the pages viewed, clicks on contact and projects, that the form was sent (not what it says), the version and language you choose, your approximate country and city, the kind of device and the page you came from.",
+          "If you accept, Google Analytics (Google) records the pages viewed, clicks on contact and projects, CV downloads, that the form was sent (not what it says), the version and language you choose, your approximate country and city, the kind of device and the page you came from.",
           "It uses cookies whose names start with _ga. Google keeps the data for 14 months at most and may process it outside your country. It is not used for advertising.",
           "If you reject, nothing from Google is loaded. You can change your answer at any time with \"Cookies\", at the foot of the page."
         ]
