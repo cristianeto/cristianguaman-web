@@ -168,5 +168,5 @@ html {
   }
 }
 
-/* A short phone: a smaller portrait, so the audience buttons stay in the first screen. */
+/* A short phone: tighter text, so the portrait stays big and the audience buttons still show. */
 @custom-variant short (@media (max-width: 639px) and (max-height: 699px));
