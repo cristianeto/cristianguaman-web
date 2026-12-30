@@ -37,8 +37,9 @@ export function Hero() {
 
   return (
     // On narrow screens the text sits below the portrait and covers it while scrolling.
-    <section className="max-lg:to-background max-lg:via-background relative flex min-h-svh flex-col justify-center px-[clamp(16px,5vw,72px)] pb-20 max-lg:bg-linear-to-b max-lg:from-transparent max-lg:from-[36svh] max-lg:via-[47svh] max-lg:pt-[46svh] lg:w-[52vw] lg:pt-24 lg:pr-0">
-      <div className="motion-safe:animate-in motion-safe:slide-in-from-bottom-6 motion-safe:duration-700">
+    <section className="max-lg:to-background max-lg:via-background relative flex min-h-svh flex-col justify-center px-[clamp(16px,5vw,72px)] pb-20 max-lg:bg-linear-to-b max-lg:from-transparent max-lg:from-[36svh] max-lg:via-[47svh] max-lg:pt-[46svh] short:from-[26svh] short:via-[36svh] short:pt-[34svh] lg:w-[52vw] lg:pt-24 lg:pr-0">
+      {/* A column, so that a phone can show the audience buttons before the longer text. */}
+      <div className="motion-safe:animate-in motion-safe:slide-in-from-bottom-6 flex flex-col motion-safe:duration-700">
         <p className="text-brand mb-4 font-mono text-[13px] tracking-[0.14em] uppercase">
           {t("hello")}
         </p>
@@ -54,14 +55,14 @@ export function Hero() {
           <p
             key={audience}
             data-for={audience}
-            className="text-muted-foreground mt-6 max-w-[44ch] text-[clamp(17px,1.4vw,21px)]"
+            className="text-muted-foreground mt-6 max-w-[44ch] text-[clamp(17px,1.4vw,21px)] max-sm:order-1"
           >
             {lead}
           </p>
         ))}
-        <AudienceSwitch large className="mt-6" />
+        <AudienceSwitch large className="mt-6 self-start max-sm:mt-5" />
         {versions.map(({ audience, entries }) => (
-          <div key={audience} data-for={audience}>
+          <div key={audience} data-for={audience} className="max-sm:order-2">
             <Terminal entries={entries} />
           </div>
         ))}

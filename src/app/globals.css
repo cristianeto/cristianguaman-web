@@ -141,8 +141,8 @@
 }
 
 /* One version per audience; see lib/audience.ts. */
-html:not([data-audience="recruiter"]) [data-for="recruiter"],
-html[data-audience="recruiter"] [data-for="client"] {
+html:not([data-audience="client"]) [data-for="client"],
+html[data-audience="client"] [data-for="recruiter"] {
   display: none !important;
 }
 
@@ -156,3 +156,17 @@ html[data-audience="recruiter"] [data-for="client"] {
     }
   }
 }
+
+/* The header is fixed: a section reached from the menu stops below it, not under it. */
+html {
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* A short phone: a smaller portrait, so the audience buttons stay in the first screen. */
+@custom-variant short (@media (max-width: 639px) and (max-height: 699px));

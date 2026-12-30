@@ -34,6 +34,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
       lang={locale}
       className={`${spaceGrotesk.variable} ${jetBrainsMono.variable} dark h-full antialiased`}
       suppressHydrationWarning
+      // Lets Next skip the smooth scroll when it changes route (changing language).
+      data-scroll-behavior="smooth"
     >
       <body className="flex min-h-full flex-col">
         <AudienceScript />

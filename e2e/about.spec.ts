@@ -9,6 +9,7 @@ async function asRecruiter(page: Page) {
 const card = (page: Page, id: string) => page.locator(`#job-${id}`);
 
 test("a client reads the introduction and no timeline", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("audience", "client"));
   await page.goto("/es");
   const about = page.locator("#about");
 

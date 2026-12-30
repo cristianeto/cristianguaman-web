@@ -9,7 +9,7 @@ test.describe("without JavaScript", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       /Cristian\s*Guamán\s*Ingeniero de Software/,
     );
-    await expect(page.getByText("software que funciona")).toBeVisible();
+    await expect(page.getByText("Más de 8 años construyendo")).toBeVisible();
   });
 });
 
@@ -30,6 +30,7 @@ test.describe("reduced motion", () => {
   test.use({ contextOptions: { reducedMotion: "reduce" } });
 
   test("the terminal is already written and the portrait is still", async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("audience", "client"));
     await page.goto("/en");
 
     for (const command of ["--help-with", "--when-to-call", "--delivers"]) {

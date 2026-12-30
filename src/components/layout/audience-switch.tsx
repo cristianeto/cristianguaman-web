@@ -13,7 +13,7 @@ import {
 } from "@/lib/audience";
 import { cn } from "@/lib/utils";
 
-const OPTIONS: Audience[] = ["client", "recruiter"];
+const OPTIONS: Audience[] = ["recruiter", "client"];
 
 export function AudienceSwitch({
   large = false,
@@ -23,7 +23,7 @@ export function AudienceSwitch({
   className?: string;
 }) {
   const t = useTranslations("Audience");
-  const audience = useSyncExternalStore(watchAudience, readAudience, () => "client" as const);
+  const audience = useSyncExternalStore(watchAudience, readAudience, () => "recruiter" as const);
 
   // Changing language renders <html> again, without the attribute.
   useEffect(() => applyAudience(savedAudience()), []);
@@ -33,7 +33,11 @@ export function AudienceSwitch({
       role="group"
       aria-label={t("label")}
       data-audience-switch
-      className={cn("bg-card inline-flex gap-1 rounded-full border p-1", className)}
+      className={cn(
+        "bg-card inline-flex gap-1 rounded-full border p-1",
+        !large && "lg:p-[3px]",
+        className,
+      )}
     >
       {OPTIONS.map((option) => (
         <button
@@ -43,7 +47,9 @@ export function AudienceSwitch({
           onClick={() => chooseAudience(option)}
           className={cn(
             "aria-pressed:bg-primary aria-pressed:text-primary-foreground focus-visible:outline-brand rounded-full font-medium focus-visible:outline-2",
-            large ? "px-5 py-2.5 text-base" : "px-3 py-1 text-xs",
+            large
+              ? "px-5 py-2.5 text-base"
+              : "px-3 py-1 text-xs lg:px-4 lg:py-2 lg:text-[15px] lg:leading-5",
           )}
         >
           {large ? t(`${option}.long`) : t(`${option}.short`)}

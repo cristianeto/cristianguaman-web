@@ -100,7 +100,7 @@ export function ProjectCarousel({
           ref={ref}
           data-ring
           aria-hidden="true"
-          className="relative h-72 overflow-hidden [--ring:min(430px,36vw)] md:h-96"
+          className="relative isolate h-72 overflow-hidden [--ring:min(430px,36vw)] md:h-96"
         >
           {projects.map((project, i) => (
             // Hidden from assistive tech and the keyboard on purpose: see above.
@@ -139,6 +139,7 @@ export function ProjectCarousel({
                 <p className="text-brand font-mono text-xs">{project.kind[locale]}</p>
                 <p className="text-xl font-bold">{project.name[locale]}</p>
               </div>
+              <div className="bg-background pointer-events-none absolute inset-0 opacity-(--shade)" />
             </div>
           ))}
         </div>

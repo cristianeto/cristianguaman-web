@@ -21,7 +21,7 @@ const TONE = {
 /** The form looks like a terminal session, like the one in the hero. */
 export function ContactForm({ email }: { email: string }) {
   const t = useTranslations("Contact.form");
-  const audience = useSyncExternalStore(watchAudience, readAudience, () => "client" as const);
+  const audience = useSyncExternalStore(watchAudience, readAudience, () => "recruiter" as const);
   const [state, action, pending] = useActionState(sendContact, emptyState);
   const [message, setMessage] = useState(state.values.message);
   const [errors, setErrors] = useState<Field[]>(state.errors);

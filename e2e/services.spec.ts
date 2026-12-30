@@ -5,11 +5,11 @@ const NAMES = ["IA aplicada", "Tu web", "Sistemas"];
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 
-  test("the AI line, the three services and the four steps are readable", async ({ page }) => {
+  test("the AI line, the four skills and the four steps are readable", async ({ page }) => {
     await page.goto("/es");
 
     await expect(page.getByText("+ IA aplicada: asistentes")).toBeVisible();
-    for (const text of ["IA que te ahorra trabajo", "Sistemas a tu medida"]) {
+    for (const text of ["IA dentro del producto", "APIs y bases de datos"]) {
       await expect(page.getByText(text)).toBeVisible();
     }
     await expect(page.locator("#process li")).toHaveCount(4);
@@ -17,6 +17,7 @@ test.describe("without JavaScript", () => {
 });
 
 test("services keep their order and names, with one open at a time", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("audience", "client"));
   await page.goto("/es");
   const buttons = page.locator("#services h3 button:visible");
   await expect(buttons).toHaveText(NAMES.map((name, i) => `0${i + 1}${name}`));
@@ -30,6 +31,7 @@ test("services keep their order and names, with one open at a time", async ({ pa
 });
 
 test("the panels take turns and can be paused", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("audience", "client"));
   await page.goto("/en");
   await page.locator("#services").scrollIntoViewIfNeeded();
   await page.mouse.move(2, 2);
@@ -50,6 +52,7 @@ test.describe("reduced motion", () => {
   test.use({ contextOptions: { reducedMotion: "reduce" } });
 
   test("nothing advances by itself", async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("audience", "client"));
     await page.goto("/en");
     await page.locator("#services").scrollIntoViewIfNeeded();
 

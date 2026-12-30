@@ -15,7 +15,7 @@ export function ThemeToggle() {
       variant="outline"
       size="icon-lg"
       aria-label={t("theme")}
-      className="bg-card hover:border-brand hover:text-brand size-9.5 rounded-full"
+      className="bg-card hover:border-brand hover:text-brand size-9.5 rounded-full lg:size-11"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
     >
       {/* Both icons are rendered and CSS picks one, so the server markup always matches. */}

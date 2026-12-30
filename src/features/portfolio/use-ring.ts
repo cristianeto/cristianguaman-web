@@ -5,15 +5,18 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 /** Radians the ring turns per millisecond: one lap in about half a minute. */
 const SPEED = 0.00022;
 
-/** Where a card sits on the ring. Only transform and opacity change while it turns. */
+/**
+ * Where a card sits on the ring. Only transform and opacity change while it turns. Cards stay
+ * opaque, so the ones behind never show through: --shade dims them with a layer of their own.
+ */
 export function placement(angle: number, index: number, count: number): CSSProperties {
   const a = angle + (index * 2 * Math.PI) / count;
   const near = (Math.cos(a) + 1) / 2;
   return {
     transform: `translateX(calc(var(--ring) * ${Math.sin(a).toFixed(4)})) scale(${(0.62 + 0.38 * near).toFixed(4)})`,
-    opacity: (0.3 + 0.7 * near).toFixed(3),
+    "--shade": (0.7 * (1 - near)).toFixed(3),
     zIndex: Math.round(near * 100),
-  };
+  } as CSSProperties;
 }
 
 /**
@@ -51,7 +54,12 @@ export function useRing(count: number, turning: boolean, still: boolean) {
         angle.current -= elapsed * SPEED;
       }
       ref.current?.querySelectorAll<HTMLElement>("[data-card]").forEach((card, i) => {
-        Object.assign(card.style, placement(angle.current, i, count));
+        const { "--shade": shade, ...style } = placement(angle.current, i, count) as Record<
+          string,
+          string | number
+        >;
+        Object.assign(card.style, style);
+        card.style.setProperty("--shade", String(shade));
       });
       setFront((((Math.round(-angle.current / step) % count) + count) % count) | 0);
       if (turning || target.current !== null) frame = requestAnimationFrame(loop);

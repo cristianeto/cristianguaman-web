@@ -7,8 +7,8 @@ texto y una mezcla de lenguaje comercial y técnico.
 
 ## What Changes
 
-- Botón «Soy cliente / Soy reclutador» en la portada y, pequeño, en el encabezado. Sin elegir,
-  se ve la versión cliente; la elección se recuerda.
+- Botón «Soy reclutador / Soy cliente» en la portada y, pequeño, en el encabezado. Sin elegir,
+  se ve la de reclutador, porque las primeras visitas llegarán por el CV; la elección se recuerda.
 - Cambia la frase y la terminal de la portada, el detalle del portafolio y la lista de servicios.
 - Cliente: tres servicios (IA, Tu negocio en internet, Sistemas a tu medida) con menos texto y
   sin etiquetas técnicas, y una línea para quien ya tiene un sistema. Proyectos contados como

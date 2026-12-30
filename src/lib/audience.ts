@@ -1,16 +1,19 @@
-/** Who is reading. The server, and the page without JavaScript, show the client version. */
+/**
+ * Who is reading. The server, and the page without JavaScript, show the recruiter version: most
+ * first visits come from the CV.
+ */
 export type Audience = "client" | "recruiter";
 
 const KEY = "audience";
 
 export const readAudience = (): Audience =>
-  document.documentElement.dataset.audience === "recruiter" ? "recruiter" : "client";
+  document.documentElement.dataset.audience === "client" ? "client" : "recruiter";
 
 export function savedAudience(): Audience {
   try {
-    return localStorage.getItem(KEY) === "recruiter" ? "recruiter" : "client";
+    return localStorage.getItem(KEY) === "client" ? "client" : "recruiter";
   } catch {
-    return "client"; // Storage can be blocked.
+    return "recruiter"; // Storage can be blocked.
   }
 }
 
@@ -34,5 +37,5 @@ export function watchAudience(onChange: () => void) {
   return () => observer.disconnect();
 }
 
-/** Runs before the first paint, so a returning recruiter never sees the other version. */
-export const audienceScript = `try{if(localStorage.getItem("${KEY}")==="recruiter")document.documentElement.dataset.audience="recruiter"}catch(e){}`;
+/** Runs before the first paint, so a returning client never sees the other version. */
+export const audienceScript = `try{if(localStorage.getItem("${KEY}")==="client")document.documentElement.dataset.audience="client"}catch(e){}`;

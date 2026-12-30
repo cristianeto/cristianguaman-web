@@ -6,7 +6,15 @@
   "Header": {
     "home": "Cristian Guamán, inicio",
     "language": "Idioma",
-    "theme": "Cambiar tema"
+    "theme": "Cambiar tema",
+    "sections": "Secciones",
+    "nav": {
+      "work": "Portafolio",
+      "services": "Cómo te ayudo",
+      "process": "Cómo trabajo",
+      "about": "Sobre mí"
+    },
+    "talk": "Hablemos"
   },
   "Footer": {
     "role": "Ingeniero de Software",

@@ -18,8 +18,9 @@ sin un `/security-review` sin hallazgos abiertos.
 | 10 | `audience-switch` | Selector «reclutador / cliente» que cambia frase, proyectos y servicios | Leer la web según a qué se viene | En curso |
 | 11 | `about-experience` | Sobre mí, línea de tiempo y formación; la descarga del CV queda para después | Leer el perfil y la trayectoria | En curso |
 | 12 | `contact` | Formulario tipo terminal, correo y redes | Recibir un mensaje | En curso |
-| 13 | `blog` | Artículos en MDX | Publicar un artículo | Pendiente |
-| 14 | `launch` | SEO, Open Graph, sitemap, Lighthouse y dominio | Compartir el enlace real | Pendiente |
+| 13 | `header-nav` | Menú del encabezado y botón «Hablemos» | Saltar a cada sección | En curso |
+| 14 | `blog` | Artículos en MDX | Publicar un artículo | Pendiente |
+| 15 | `launch` | SEO, Open Graph, sitemap, Lighthouse y dominio | Compartir el enlace real | Pendiente |
 
 El orden en la página es: portada, portafolio, cómo te ayudo, cómo trabajo, sobre mí,
 contacto; el blog, cuando exista, irá antes del contacto.
@@ -38,4 +39,4 @@ contacto; el blog, cuando exista, irá antes del contacto.
 | Confirmar la descripción de cada servicio y los pasos de trabajo | 8 |
 | Experiencia, stack y CV en PDF (español e inglés) | 11 |
 | Cuenta y clave de Resend (ver `docs/produccion.md`) | 12 |
-| Dominio | 14 |
+| Dominio | 15 |

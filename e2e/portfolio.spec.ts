@@ -6,13 +6,18 @@ test.describe("without JavaScript", () => {
   test("every project is readable", async ({ page }) => {
     await page.goto("/es");
 
-    for (const text of ["Citas anotadas", "No saber dónde está", "profesores de una universidad"]) {
+    for (const text of [
+      "Las clínicas agendan",
+      "Saber en tiempo real",
+      "universidad ecuatoriana",
+    ]) {
       await expect(page.getByText(text)).toBeVisible();
     }
   });
 });
 
 test("the section is called Portfolio and shows one detail at a time", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("audience", "client"));
   await page.goto("/en");
   await expect(page.locator("#work h2")).toHaveText("Portfolio");
   await page.locator("#work").scrollIntoViewIfNeeded();
