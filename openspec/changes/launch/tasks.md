@@ -27,4 +27,4 @@
 - [x] 5.1 Anotar en `docs/produccion.md`: Search Console, probar la vista previa en LinkedIn y los
       pasos para cambiar al dominio propio
 - [x] 5.2 Actualizar `docs/plan.md`
-- [ ] 5.3 Correr `/security-review` y no dejar hallazgos abiertos
+- [x] 5.3 Correr `/security-review` y no dejar hallazgos abiertos
