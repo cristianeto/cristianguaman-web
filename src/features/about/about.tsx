@@ -31,7 +31,7 @@ export function About() {
             href={profile.linkedinUrl}
             target="_blank"
             rel="noreferrer"
-            className="hover:border-brand mt-5 inline-block rounded-full border px-5 py-2.5"
+            className="press hover:border-brand mt-5 inline-block rounded-full border px-5 py-2.5"
           >
             LinkedIn <span aria-hidden="true">↗</span>
           </a>

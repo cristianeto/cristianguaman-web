@@ -11,6 +11,7 @@ export type ShapeName =
   | "scissors"
   | "pin"
   | "brackets"
+  | "arrow"
   | "ai"
   | "browser"
   | "app"
@@ -95,12 +96,28 @@ function brackets(g: CanvasRenderingContext2D) {
   polyline(g, [232, 110], [168, 370]);
 }
 
+/** An arrow pointing up. */
+function arrow(g: CanvasRenderingContext2D) {
+  g.fillStyle = gray(235);
+  g.beginPath();
+  g.moveTo(200, 20);
+  g.lineTo(390, 235);
+  g.lineTo(270, 235);
+  g.lineTo(270, 460);
+  g.lineTo(130, 460);
+  g.lineTo(130, 235);
+  g.lineTo(10, 235);
+  g.closePath();
+  g.fill();
+}
+
 export const SHAPES: Record<ShapeName, (g: CanvasRenderingContext2D) => void> = {
   person,
   calendar,
   scissors,
   pin,
   brackets,
+  arrow,
   ...SERVICE_SHAPES,
 };
 

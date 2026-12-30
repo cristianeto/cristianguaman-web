@@ -109,7 +109,7 @@ export function Timeline({ jobs, locale }: { jobs: Job[]; locale: Locale }) {
                   <h3 className="text-[22px] leading-tight font-bold">{job.company}</h3>
                   <p className="text-muted-foreground text-sm">{job.role[locale]}</p>
                   <p className="mt-2 mb-2.5">{job.summary[locale]}</p>
-                  <ul className="flex flex-wrap gap-1.5 font-mono text-[11px]">
+                  <ul className="flex flex-wrap gap-1.5 font-mono text-xs">
                     {job.tags.map((tag) => (
                       <li key={tag} className="rounded-full border px-2.5 py-0.5">
                         {tag}

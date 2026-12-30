@@ -91,7 +91,7 @@ export function ContactForm({ email }: { email: string }) {
               defaultValue={state.values[field]}
               placeholder={t(`${field}.placeholder`)}
               onChange={() => fix(field)}
-              className={cn(FIELD, "min-w-44 flex-1 border-b bg-transparent py-1")}
+              className={cn(FIELD, "min-w-44 flex-1 border-b bg-transparent py-2.5")}
               {...describe(field)}
             />
             {error(field)}
@@ -140,7 +140,7 @@ export function ContactForm({ email }: { email: string }) {
         <button
           type="submit"
           disabled={pending}
-          className="border-brand text-brand hover:bg-primary hover:text-primary-foreground focus-visible:outline-brand justify-self-start rounded-lg border px-5 py-2.5 font-bold outline-offset-2 focus-visible:outline-2 disabled:opacity-60"
+          className="press border-brand text-brand hover:bg-primary hover:text-primary-foreground focus-visible:outline-brand justify-self-start rounded-lg border px-5 py-2.5 font-bold outline-offset-2 focus-visible:outline-2 disabled:opacity-60"
         >
           $ {t("send")} <span aria-hidden="true">⏎</span>
         </button>

@@ -12,9 +12,17 @@
       "work": "Portfolio",
       "services": "How I help",
       "process": "How I work",
-      "about": "About"
+      "about": "About",
+      "contact": "Contact",
+      "skills": "What I do"
     },
-    "talk": "Let's talk"
+    "talk": "Let's talk",
+    "top": "Back to top",
+    "menu": "Menu",
+    "close": "Close menu",
+    "command": "ls ./sections",
+    "viewAs": "See the page as",
+    "skip": "Skip to content"
   },
   "Footer": {
     "role": "Software Engineer",

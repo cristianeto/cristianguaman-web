@@ -207,8 +207,8 @@ export function startParticles(canvas: HTMLCanvasElement, still: boolean) {
     resize();
     if (still) draw(0);
   });
-  const viewObserver = new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
+  const viewObserver = new IntersectionObserver((entries) => {
+    visible = entries[entries.length - 1].isIntersecting;
     update();
   });
   // next-themes switches the theme by changing the class of <html>.

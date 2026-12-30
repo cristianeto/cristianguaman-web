@@ -37,18 +37,18 @@ export function Hero() {
 
   return (
     // On narrow screens the text sits below the portrait and covers it while scrolling.
-    <section className="max-lg:to-background max-lg:via-background relative flex min-h-svh flex-col justify-center px-[clamp(16px,5vw,72px)] pb-20 max-lg:bg-linear-to-b max-lg:from-transparent max-lg:from-[36svh] max-lg:via-[47svh] max-lg:pt-[46svh] short:from-[26svh] short:via-[36svh] short:pt-[34svh] lg:w-[52vw] lg:pt-24 lg:pr-0">
+    <section className="max-lg:to-background max-lg:via-background relative flex min-h-svh flex-col justify-center px-[clamp(16px,5vw,72px)] pb-20 max-lg:bg-linear-to-b max-lg:from-transparent max-lg:from-[36svh] max-lg:via-[47svh] max-lg:pt-[46svh] lg:w-[52vw] lg:pt-24 lg:pr-0">
       {/* A column, so that a phone can show the audience buttons before the longer text. */}
-      <div className="motion-safe:animate-in motion-safe:slide-in-from-bottom-6 flex flex-col motion-safe:duration-700">
-        <p className="text-brand mb-4 font-mono text-[13px] tracking-[0.14em] uppercase">
+      <div className="enter-stagger flex flex-col">
+        <p className="text-brand mb-4 font-mono text-[13px] tracking-[0.14em] uppercase short:mb-2">
           {t("hello")}
         </p>
-        <h1 className="text-[clamp(46px,14vw,58px)] leading-[0.92] font-bold tracking-[-0.045em] sm:text-[clamp(58px,6.4vw,104px)]">
+        <h1 className="text-[clamp(46px,14vw,58px)] leading-[0.92] font-bold tracking-[-0.045em] sm:text-[clamp(58px,6.4vw,104px)] short:text-[clamp(38px,11.5vw,46px)]">
           {profile.firstName} <br />
           {profile.lastName}
           <span className="text-brand block">{t("role")}</span>
         </h1>
-        <p className="text-muted-foreground mt-4 font-mono text-[clamp(14px,1.35vw,19px)] leading-snug font-medium">
+        <p className="text-muted-foreground mt-4 font-mono text-[clamp(14px,1.35vw,19px)] leading-snug font-medium short:mt-2.5">
           {t("ai")}
         </p>
         {versions.map(({ audience, lead }) => (
@@ -60,7 +60,7 @@ export function Hero() {
             {lead}
           </p>
         ))}
-        <AudienceSwitch large className="mt-6 self-start max-sm:mt-5" />
+        <AudienceSwitch large className="mt-6 self-start max-sm:mt-5 short:mt-3" />
         {versions.map(({ audience, entries }) => (
           <div key={audience} data-for={audience} className="max-sm:order-2">
             <Terminal entries={entries} />

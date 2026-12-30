@@ -8,7 +8,7 @@ import { Services } from "@/features/services/services";
 
 export default function Home() {
   return (
-    <main className="bg-blueprint relative flex-1">
+    <main id="content" className="bg-blueprint relative flex-1">
       {/* The stage stays with the hero and leaves the screen with it. */}
       <div className="relative">
         <ParticleStage />
