@@ -6,17 +6,22 @@ import { useEffect, useRef, useState } from "react";
 import { FigureCanvas } from "@/components/motion/figure-canvas";
 import { cn } from "@/lib/utils";
 
+import { useConsentPrompt } from "./use-consent-prompt";
+
 /** An arrow made of particles that takes the visitor back up, once the first screen is left behind. */
 export function BackToTop() {
   const t = useTranslations("Header");
   const firstScreen = useRef<HTMLDivElement>(null);
-  const [shown, setShown] = useState(false);
+  const [pastFirstScreen, setPastFirstScreen] = useState(false);
+  // While the question is on screen the arrow would sit on it.
+  const asking = useConsentPrompt();
+  const shown = pastFirstScreen && !asking;
 
   useEffect(() => {
     if (!firstScreen.current) return;
     // Under load several entries arrive together: only the last one is current.
     const observer = new IntersectionObserver((entries) =>
-      setShown(!entries[entries.length - 1].isIntersecting),
+      setPastFirstScreen(!entries[entries.length - 1].isIntersecting),
     );
     observer.observe(firstScreen.current);
     return () => observer.disconnect();

@@ -1,6 +1,8 @@
 import { useTranslations } from "next-intl";
 
+import { CookieSettings } from "@/components/layout/cookie-settings";
 import { profile } from "@/content/profile";
+import { Link } from "@/i18n/navigation";
 
 export function SiteFooter() {
   const t = useTranslations("Footer");
@@ -14,11 +16,24 @@ export function SiteFooter() {
       <ul className="flex flex-wrap gap-6">
         {links.map(({ label, url }) => (
           <li key={url}>
-            <a href={url} className="tap-y text-foreground hover:text-brand">
+            <a
+              href={url}
+              data-track="contact_link"
+              data-track-value={label}
+              className="tap-y text-foreground hover:text-brand"
+            >
               {label}
             </a>
           </li>
         ))}
+        <li>
+          <Link href="/privacy" className="tap-y text-foreground hover:text-brand">
+            {t("privacy")}
+          </Link>
+        </li>
+        <li>
+          <CookieSettings />
+        </li>
       </ul>
     </footer>
   );
