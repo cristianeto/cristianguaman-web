@@ -81,7 +81,8 @@ Si cambian el nombre, el cargo o las
   1. analytics.google.com → crear propiedad y flujo web con la dirección oficial → copiar el
      identificador `G-`.
   2. Ponerlo en `ANALYTICS_ID` de `src/lib/analytics.ts` (es público).
-  3. En la propiedad: retención de datos 14 meses y Google Signals apagado.
+  3. En la propiedad: retención de datos 14 meses y Google Signals apagado. En el flujo web,
+     «Medición mejorada»: dejar solo las visitas a páginas (lo demás no lo dice la privacidad).
   4. Revisar el texto de la página de privacidad (es un borrador, no asesoría legal).
   - Comprobar: en producción, aceptar el aviso y verse en el informe «Tiempo real».
   - Deshacer: dejar `ANALYTICS_ID` vacío.

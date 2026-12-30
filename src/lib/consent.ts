@@ -31,8 +31,11 @@ export const readPrompt = () => reopened || readDecision() === null;
 
 export function watchConsent(listener: () => void) {
   listeners.add(listener);
+  // An answer given in another tab counts in this one too.
+  window.addEventListener("storage", listener);
   return () => {
     listeners.delete(listener);
+    window.removeEventListener("storage", listener);
   };
 }
 

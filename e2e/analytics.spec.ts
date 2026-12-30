@@ -69,6 +69,27 @@ test("accepting measures the actions, and the answer can be taken back", async (
   expect(disabled).toBe(true);
 });
 
+test("rejecting in one tab stops the measuring in the others", async ({ context, page }) => {
+  await watchGoogle(page);
+  await serveOfficialAddress(page, "http://localhost:3100");
+  await page.goto(`${SITE}/es`);
+  await banner(page).getByRole("button", { name: "Aceptar" }).click();
+
+  const other = await context.newPage();
+  await serveOfficialAddress(other, "http://localhost:3100");
+  await watchGoogle(other);
+  await other.goto(`${SITE}/es`);
+  await other.locator("footer").getByRole("button", { name: "Cookies" }).click();
+  await banner(other).getByRole("button", { name: "Rechazar" }).click();
+
+  await expect
+    .poll(() =>
+      page.evaluate(() => (window as unknown as Record<string, boolean>)["ga-disable-G-TEST"]),
+    )
+    .toBe(true);
+  await other.unrouteAll({ behavior: "ignoreErrors" });
+});
+
 test("accepting anywhere else measures nothing", async ({ page }) => {
   const requests = await watchGoogle(page);
   await page.goto("/es");
