@@ -50,6 +50,7 @@
         "answer": "código limpio, rápido y que puedes mantener"
       }
     },
+    "cv": "Descargar CV",
     "ai": "+ IA aplicada: asistentes, agentes y automatización",
     "recruiterLead": "Más de 8 años construyendo sistemas que se conectan entre sí: <strong>APIs, datos en tiempo real e IA aplicada</strong>.",
     "recruiterTerminal": {
@@ -196,7 +197,7 @@
       {
         "title": "Medición, solo si aceptas",
         "paragraphs": [
-          "Si aceptas, Google Analytics (Google) registra las páginas vistas, los clics en contacto y proyectos, el envío del formulario (sin su contenido), la versión e idioma que eliges, tu país y ciudad aproximados, el tipo de dispositivo y la página de la que llegas.",
+          "Si aceptas, Google Analytics (Google) registra las páginas vistas, los clics en contacto y proyectos, la descarga del CV, el envío del formulario (sin su contenido), la versión e idioma que eliges, tu país y ciudad aproximados, el tipo de dispositivo y la página de la que llegas.",
           "Usa cookies cuyo nombre empieza por _ga. Google conserva los datos como máximo 14 meses y puede tratarlos fuera de tu país. No se usan para publicidad.",
           "Si rechazas, no se carga nada de Google. Puedes cambiar tu respuesta cuando quieras con «Cookies», al pie de la página."
         ]
