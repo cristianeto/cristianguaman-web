@@ -22,8 +22,9 @@ sin un `/security-review` sin hallazgos abiertos.
 | 14 | `back-to-top` | Flecha de partículas para volver arriba | No desplazarse de vuelta | En curso |
 | 15 | `interface-polish` | Zonas de toque, pulsación, líneas y sombras del portafolio | Tocar y leer con comodidad | En curso |
 | 16 | `phone-menu` | Menú tipo terminal, sección actual y saltar al contenido | Navegar desde el teléfono | En curso |
-| 17 | `blog` | Artículos en MDX | Publicar un artículo | Pendiente |
-| 18 | `launch` | SEO, Open Graph, sitemap, Lighthouse y dominio | Compartir el enlace real | Pendiente |
+| 17 | `one-audience-switch` | Reclutador/Cliente del encabezado solo al salir de la portada | No ver el control dos veces | En curso |
+| 18 | `blog` | Artículos en MDX | Publicar un artículo | Pendiente |
+| 19 | `launch` | SEO, Open Graph, sitemap, Lighthouse y dominio | Compartir el enlace real | Pendiente |
 
 El orden en la página es: portada, portafolio, cómo te ayudo, cómo trabajo, sobre mí,
 contacto; el blog, cuando exista, irá antes del contacto.
