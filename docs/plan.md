@@ -28,6 +28,7 @@ sin un `/security-review` sin hallazgos abiertos.
 | 20 | `analytics` | Aviso de consentimiento, Google Analytics y privacidad | Saber si el enlace funciona | En curso |
 | 21 | `domain-email` | Activar el correo del dominio propio (paso a mano, sin código) | Escribir y recibir desde el dominio | Pendiente, aplazado |
 | 22 | `cv-download` | Botón en la portada para descargar el CV en cada idioma | Que el reclutador se lo lleve | En curso |
+| 23 | `search-console` | Revisar que el sitemap figure como «Correcto» con 4 páginas y que el sitio aparezca en Google (paso a mano) | Que te encuentren | Enviado el 30/12/2026; revisar |
 
 El orden en la página es: portada, portafolio, cómo te ayudo, cómo trabajo, sobre mí,
 contacto; el blog, cuando exista, irá antes del contacto.

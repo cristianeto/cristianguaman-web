@@ -65,7 +65,10 @@ Si un cambio agrega un paso, se anota aquí en el mismo commit.
   - Deshacer: nada; la herramienta solo vuelve a leer la página.
 - [ ] **Google Search Console** (`launch`), **cuando exista el dominio propio**: añadir la propiedad,
       verificarla por DNS en Cloudflare y enviar `sitemap.xml`.
-  - Comprobar: el sitemap aparece como «Correcto».
+  - Hecho el 30/12/2026: propiedad de dominio verificada, sitemap enviado e indexación pedida para
+    `/es` y `/en`.
+  - Comprobar (desde el 31/12/2026): el sitemap aparece como «Correcto» (al enviarlo decía «No se
+    ha podido obtener») y `site:cristianguaman.dev` en Google muestra las páginas.
   - Deshacer: quitar la propiedad.
 - [ ] **Cambiar al dominio propio** (`launch`): `cristianguaman.dev`, comprado el 30/12/2026.
   1. Cloudflare → Worker `web` → Dominios y rutas → añadir `cristianguaman.dev`.
@@ -79,12 +82,13 @@ Si un cambio agrega un paso, se anota aquí en el mismo commit.
 Si cambian el nombre, el cargo o las
 áreas de trabajo, regenerar las imágenes para compartir con
 `node scripts/share-images.mjs`.
-- [ ] **Google Analytics** (`analytics`); sin esto el sitio no pregunta ni mide:
-  1. analytics.google.com → crear propiedad y flujo web con la dirección oficial → copiar el
-     identificador `G-`.
-  2. Ponerlo en `ANALYTICS_ID` de `src/lib/analytics.ts` (es público).
-  3. En la propiedad: retención de datos 14 meses y Google Signals apagado. En el flujo web,
-     «Medición mejorada»: dejar solo las visitas a páginas (lo demás no lo dice la privacidad).
+- [ ] **Google Analytics** (`analytics`). Creado el 30/12/2026: cuenta «Cristian Guamán», propiedad
+  `cristianguaman.dev`, identificador ya en el código y medición mejorada con vistas,
+  desplazamientos y formularios. Faltan los pasos 3 (retención y Signals), 4 y comprobar:
+  1. Hecho: propiedad y flujo web creados.
+  2. Hecho: identificador en `ANALYTICS_ID` de `src/lib/analytics.ts` (es público).
+  3. En la propiedad: retención de datos 14 meses y Google Signals apagado. La «Medición
+     mejorada» queda con vistas, desplazamientos y formularios (lo dice la privacidad).
   4. Revisar el texto de la página de privacidad (es un borrador, no asesoría legal).
   - Comprobar: en producción, aceptar el aviso y verse en el informe «Tiempo real».
   - Deshacer: dejar `ANALYTICS_ID` vacío.
