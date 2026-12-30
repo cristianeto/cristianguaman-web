@@ -21,6 +21,8 @@ test.describe("on a phone", () => {
   });
 
   test("it changes the audience, passes axe and closes with Escape", async ({ page }) => {
+    // Without motion, so axe never reads a colour half way through its change.
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/en");
     const button = page.getByRole("button", { name: "Menu" });
     await button.click();
@@ -28,7 +30,7 @@ test.describe("on a phone", () => {
 
     await menu.getByRole("button", { name: "I'm a client" }).click();
     await expect(page.locator("html")).toHaveAttribute("data-audience", "client");
-    // Wait for the entrance to finish: a half transparent text fails the contrast check.
+    // Wait for the panel: a half transparent text fails the contrast check too.
     await expect(menu).toHaveCSS("opacity", "1");
     expect(
       (await new AxeBuilder({ page }).include('[role="dialog"]').analyze()).violations,

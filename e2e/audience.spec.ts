@@ -50,3 +50,20 @@ for (const theme of ["dark", "light"]) {
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   });
 }
+
+test("the header offers the switch only when the one in the page is out of sight", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 800 });
+  await page.goto("/es");
+  const inHeader = page.locator("header [data-audience-switch]");
+  await expect(inHeader).toBeHidden();
+
+  await expect(async () => {
+    await page.evaluate(() => document.getElementById("about")!.scrollIntoView());
+    await expect(inHeader).toBeVisible({ timeout: 500 });
+  }).toPass();
+
+  await inHeader.getByRole("button", { name: "Cliente" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-audience", "client");
+});
