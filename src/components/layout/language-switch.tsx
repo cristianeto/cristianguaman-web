@@ -14,7 +14,7 @@ export function LanguageSwitch() {
     <div
       role="group"
       aria-label={t("language")}
-      className="border-border bg-card flex rounded-full border p-0.5 font-mono text-xs"
+      className="border-border bg-card flex rounded-full border p-0.5 font-mono text-xs lg:p-[3px] lg:font-sans lg:text-[15px] lg:font-medium"
     >
       {routing.locales.map((locale) => (
         <Link
@@ -23,7 +23,7 @@ export function LanguageSwitch() {
           locale={locale}
           lang={locale}
           aria-current={locale === current ? "true" : undefined}
-          className="text-muted-foreground aria-[current=true]:bg-primary aria-[current=true]:text-primary-foreground rounded-full px-2.5 py-1.5 uppercase aria-[current=true]:font-semibold"
+          className="tap-y press not-aria-[current=true]:hover:bg-muted text-muted-foreground aria-[current=true]:bg-primary aria-[current=true]:text-primary-foreground rounded-full px-2.5 py-1.5 uppercase lg:px-3.5 lg:py-2 lg:leading-5 aria-[current=true]:font-semibold"
         >
           {locale}
           {/* Keeps the visible code in the name and adds what it means. */}

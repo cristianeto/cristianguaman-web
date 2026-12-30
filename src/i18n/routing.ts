@@ -9,3 +9,5 @@ export const routing = defineRouting({
   // A year, so the chosen language survives closing the browser.
   localeCookie: { maxAge: 60 * 60 * 24 * 365 },
 });
+
+export type Locale = (typeof routing.locales)[number];

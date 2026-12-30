@@ -42,4 +42,20 @@ Si un cambio agrega un paso, se anota aquí en el mismo commit.
 
 ## Pendiente
 
-Nada por ahora.
+- [ ] **Clave de Resend** (`contact`), sin ella el formulario no envía:
+  1. resend.com → crear la cuenta **con cristian.guaman@icloud.com** (sin dominio verificado solo
+     entrega a esa dirección) → API Keys → Create, permiso «Sending access».
+  2. En local, `.env.local` con `RESEND_API_KEY=...` y reiniciar `pnpm dev`.
+  3. Cloudflare → Worker `web-test` → Configuración → Variables y secretos → añadir el secreto
+     `RESEND_API_KEY`. Igual en `web`.
+  - Comprobar: enviar el formulario y recibir el correo (mirar también en spam).
+  - Deshacer: borrar el secreto y revocar la clave en Resend.
+- [ ] **Enlace a Localfino** (`portfolio`): quitado el 29/12/2026 porque el dominio no resolvía.
+      Cuando `localfino.com` abra, volver a poner `url: "https://localfino.com"` en
+      `src/content/projects.ts`.
+  - Comprobar: el portafolio muestra «Visitar localfino.com» y abre.
+  - Deshacer: quitar otra vez `url`.
+- [ ] **Foto del retrato** (`home-hero`): se publica con la silueta por decisión de Cristian
+      (29/12/2026); sustituirla por la foto cuando la tenga.
+  - Comprobar: en web-test, la lente del retrato muestra la foto.
+  - Deshacer: volver a la silueta.

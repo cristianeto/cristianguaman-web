@@ -15,6 +15,7 @@
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
+  --color-warning: var(--warning);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -54,6 +55,7 @@
   --accent: #e8ecdf;
   --accent-foreground: #10150f;
   --brand: #3d6b08;
+  --warning: #8a5300;
   --destructive: oklch(0.577 0.245 27.325);
   --border: #10150f1f;
   --input: #10150f1f;
@@ -77,6 +79,7 @@
   --accent: #151c19;
   --accent-foreground: #eef3ea;
   --brand: #b6f23c;
+  --warning: #ffc857;
   --destructive: oklch(0.704 0.191 22.216);
   --border: #ffffff1c;
   --input: #ffffff1c;
@@ -93,6 +96,15 @@
   html {
     @apply font-sans;
   }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
   a:focus-visible {
     outline: 3px solid var(--brand);
     outline-offset: 3px;
@@ -108,5 +120,118 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Faint drafting grid behind the page, as in the mockup. */
+@utility bg-blueprint {
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(var(--border) 1px, transparent 1px) 0 0 / 64px 64px,
+      linear-gradient(90deg, var(--border) 1px, transparent 1px) 0 0 / 64px 64px;
+    mask-image: radial-gradient(circle at 70% 30%, #000, transparent 72%);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+}
+
+/* How long a service stays open before the next one. */
+@theme {
+  --animate-progress: progress 5s linear forwards;
+
+  @keyframes progress {
+    from {
+      transform: scaleX(0);
+    }
+  }
+}
+
+/* One version per audience; see lib/audience.ts. */
+html:not([data-audience="client"]) [data-for="client"],
+html[data-audience="client"] [data-for="recruiter"] {
+  display: none !important;
+}
+
+/* The jobs of the timeline drift gently while they wait to be opened. */
+@theme {
+  --animate-float: float 5s ease-in-out infinite;
+
+  @keyframes float {
+    50% {
+      transform: translateY(-7px);
+    }
+  }
+}
+
+/* The header is fixed: a section reached from the menu stops below it, not under it. */
+html {
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* A short phone: tighter text, so the portrait stays big and the audience buttons still show. */
+@custom-variant short (@media (max-width: 639px) and (max-height: 699px));
+
+/* A finger needs about 40px: the area grows, what is seen does not. */
+@utility tap-y {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    height: max(100%, 40px);
+    translate: 0 -50%;
+  }
+}
+
+/* The element gives a little when pressed. */
+@utility press {
+  transition-property: color, background-color, border-color, scale;
+  transition-duration: 150ms;
+
+  &:active {
+    scale: 0.96;
+  }
+}
+
+/* The pieces of the hero arrive one after another. */
+@utility enter-stagger {
+  @media (prefers-reduced-motion: no-preference) {
+    & > * {
+      animation: rise 600ms ease-out backwards;
+    }
+
+    & > :nth-child(2) {
+      animation-delay: 100ms;
+    }
+
+    & > :nth-child(3) {
+      animation-delay: 200ms;
+    }
+
+    & > :nth-child(n + 4) {
+      animation-delay: 300ms;
+    }
+
+    & > :nth-child(n + 7) {
+      animation-delay: 400ms;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 16px;
   }
 }

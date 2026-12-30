@@ -15,6 +15,9 @@
   "workers_dev": true,
   // Only the two fixed addresses: no URL per branch or per push.
   "preview_urls": false,
+  // Without this, Wrangler adds __name() calls that break the inline theme script of
+  // next-themes: https://opennext.js.org/cloudflare/howtos/keep_names
+  "keep_names": false,
   "env": {
     "test": {
       "name": "web-test",
