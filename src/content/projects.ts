@@ -83,7 +83,6 @@ export const projects: Project[] = [
       en: "Online booking and a management panel: a calendar per stylist, deposits, daily cash and emails with retries.",
     },
     tags: ["Next.js", "Supabase", "Cloudflare Workers"],
-    url: "https://localfino.com",
   },
   {
     id: "tracking",
