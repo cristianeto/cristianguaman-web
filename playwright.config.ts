@@ -13,5 +13,7 @@ export default defineConfig({
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,
+    // Never a real key in tests: a developer's .env.local must not send mail from them.
+    env: { RESEND_API_KEY: "" },
   },
 });

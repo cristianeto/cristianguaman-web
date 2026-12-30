@@ -108,5 +108,45 @@
       "label": "Idiomas",
       "list": "Español nativo · Inglés intermedio (B1)"
     }
+  },
+  "Contact": {
+    "kicker": "contacto",
+    "client": {
+      "title": "Cuéntame tu idea",
+      "lead": "Escríbeme qué necesitas y te respondo con los siguientes pasos."
+    },
+    "recruiter": {
+      "title": "¿Buscas un desarrollador?",
+      "lead": "Cuéntame del puesto y del equipo; te respondo con gusto."
+    },
+    "form": {
+      "file": "contacto.sh",
+      "command": "./escribir-a-cristian",
+      "name": {
+        "label": "nombre",
+        "placeholder": "Tu nombre"
+      },
+      "email": {
+        "label": "correo",
+        "placeholder": "tu@correo.com"
+      },
+      "message": {
+        "label": "mensaje",
+        "placeholder": {
+          "client": "¿Qué necesitas? Cuéntamelo con tus palabras",
+          "recruiter": "El puesto, el equipo y cómo te contacto"
+        }
+      },
+      "send": "enviar",
+      "validating": "validando… ok",
+      "sending": "enviando…",
+      "sent": "mensaje entregado. Te respondo a tu correo.",
+      "failed": "No pude enviar tu mensaje. Inténtalo otra vez o escríbeme a <email></email>.",
+      "errors": {
+        "name": "Escribe tu nombre.",
+        "email": "Revisa tu correo.",
+        "message": "Escribe tu mensaje."
+      }
+    }
   }
 }

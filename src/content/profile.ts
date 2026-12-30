@@ -8,6 +8,8 @@ export const profile = {
   mark: "cg",
   repositoryUrl: "https://github.com/cristianeto/cristianguaman-web",
   linkedinUrl,
+  /** Public on purpose: the contact section shows it and the form delivers to it. */
+  email: "cristian.guaman@icloud.com",
   socialLinks: [
     { label: "GitHub", url: "https://github.com/cristianeto" },
     { label: "LinkedIn", url: linkedinUrl },

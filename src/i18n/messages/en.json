@@ -108,5 +108,45 @@
       "label": "Languages",
       "list": "Native Spanish · Intermediate English (B1)"
     }
+  },
+  "Contact": {
+    "kicker": "contact",
+    "client": {
+      "title": "Tell me your idea",
+      "lead": "Write what you need and I'll reply with the next steps."
+    },
+    "recruiter": {
+      "title": "Looking for a developer?",
+      "lead": "Tell me about the role and the team; I'll gladly reply."
+    },
+    "form": {
+      "file": "contact.sh",
+      "command": "./write-to-cristian",
+      "name": {
+        "label": "name",
+        "placeholder": "Your name"
+      },
+      "email": {
+        "label": "email",
+        "placeholder": "you@email.com"
+      },
+      "message": {
+        "label": "message",
+        "placeholder": {
+          "client": "What do you need? Tell me in your own words",
+          "recruiter": "The role, the team and how to reach you"
+        }
+      },
+      "send": "send",
+      "validating": "validating… ok",
+      "sending": "sending…",
+      "sent": "message delivered. I'll reply to your email.",
+      "failed": "Your message could not be sent. Try again or write to me at <email></email>.",
+      "errors": {
+        "name": "Write your name.",
+        "email": "Check your email.",
+        "message": "Write your message."
+      }
+    }
   }
 }

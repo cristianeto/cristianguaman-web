@@ -42,6 +42,14 @@ Si un cambio agrega un paso, se anota aquí en el mismo commit.
 
 ## Pendiente
 
+- [ ] **Clave de Resend** (`contact`), sin ella el formulario no envía:
+  1. resend.com → crear la cuenta **con cristian.guaman@icloud.com** (sin dominio verificado solo
+     entrega a esa dirección) → API Keys → Create, permiso «Sending access».
+  2. En local, `.env.local` con `RESEND_API_KEY=...` y reiniciar `pnpm dev`.
+  3. Cloudflare → Worker `web-test` → Configuración → Variables y secretos → añadir el secreto
+     `RESEND_API_KEY`. Igual en `web`.
+  - Comprobar: enviar el formulario y recibir el correo (mirar también en spam).
+  - Deshacer: borrar el secreto y revocar la clave en Resend.
 - [ ] **Antes de pasar `test` a `main`** (`portfolio`): `localfino.com` todavía no abre (el
       dominio no resuelve). Apuntarlo al sitio de Localfino.
   - Comprobar: https://localfino.com abre.
