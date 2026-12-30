@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 
-const SITE = "https://web.cristianguaman.workers.dev";
+const SITE = "https://cristianguaman.dev";
 
 // Unlike the other tests, these arrive without having answered.
 test.use({ storageState: { cookies: [], origins: [] } });
