@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 import { NavLabel } from "./nav-label";
 import { SECTIONS } from "./sections";
 import { useActiveSection } from "./use-active-section";
+import { useSectionHref } from "./use-section-href";
 
 const ENTRIES = [...SECTIONS, "contact"] as const;
 
@@ -16,6 +17,7 @@ const ENTRIES = [...SECTIONS, "contact"] as const;
 export function MobileMenu() {
   const t = useTranslations("Header");
   const active = useActiveSection(ENTRIES);
+  const sectionHref = useSectionHref();
 
   return (
     <Dialog.Root>
@@ -58,7 +60,7 @@ export function MobileMenu() {
                     <Dialog.Close
                       nativeButton={false}
                       render={({ children, ...props }) => (
-                        <a {...props} href={`#${id}`}>
+                        <a {...props} href={sectionHref(id)}>
                           {children}
                         </a>
                       )}

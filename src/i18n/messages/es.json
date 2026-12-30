@@ -1,7 +1,9 @@
 {
   "Meta": {
     "title": "Cristian Guamán · Ingeniero de Software",
-    "description": "Convierto tu idea o tu problema en software que funciona: sitios, sistemas e integraciones."
+    "description": "Ingeniero de software con más de 8 años en .NET Core, Java, Node.js, Angular, React y AWS. Mira mis proyectos y mi experiencia.",
+    "areas": "Backend · Frontend · IA · Arquitectura",
+    "imageAlt": "Cristian Guamán, Ingeniero de Software"
   },
   "Header": {
     "home": "Cristian Guamán, inicio",
@@ -164,5 +166,11 @@
         "message": "Escribe tu mensaje."
       }
     }
+  },
+  "NotFound": {
+    "title": "Página no encontrada",
+    "command": "cd /esa-pagina",
+    "error": "bash: esa página no existe (404)",
+    "home": "Volver al inicio"
   }
 }

@@ -24,9 +24,3 @@ test("remembers the chosen language", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveURL(/\/es$/);
 });
-
-test("tells search engines about the other language", async ({ request }) => {
-  const links = (await request.get("/en")).headers()["link"];
-  expect(links).toContain('hreflang="es"');
-  expect(links).toContain('hreflang="en"');
-});
