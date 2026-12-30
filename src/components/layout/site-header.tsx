@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 
-import { AudienceSwitch } from "@/components/layout/audience-switch";
+import { HeaderAudienceSwitch } from "@/components/layout/header-audience-switch";
 import { LanguageSwitch } from "@/components/layout/language-switch";
 import { MobileMenu } from "@/components/layout/mobile-menu";
 import { SectionNav } from "@/components/layout/section-nav";
@@ -23,7 +23,7 @@ export function SiteHeader() {
       <SectionNav />
       {/* A phone has no room for it in one line: there, it is in the menu and in the hero. */}
       <div className="hidden sm:mr-2.5 sm:ml-auto sm:flex">
-        <AudienceSwitch />
+        <HeaderAudienceSwitch />
       </div>
       <div className="flex items-center gap-2 sm:gap-2.5">
         <LanguageSwitch />

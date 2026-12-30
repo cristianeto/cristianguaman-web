@@ -22,6 +22,8 @@ test("the key appears below the first screen and takes the visitor up", async ({
 });
 
 test("the key works from the keyboard and passes axe", async ({ page }) => {
+  // Without motion, so axe never reads the header switch half way through appearing.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/en");
   await goDown(page);
   const key = page.getByRole("link", { name: "Back to top" });
