@@ -5,6 +5,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 
 import { AudienceScript } from "@/components/layout/audience-script";
+import { BackToTop } from "@/components/layout/back-to-top";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { ThemeProvider } from "@/components/layout/theme-provider";
@@ -44,6 +45,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
             <SiteHeader />
             {children}
             <SiteFooter />
+            <BackToTop />
           </NextIntlClientProvider>
         </ThemeProvider>
       </body>

@@ -7,7 +7,7 @@ export function SiteFooter() {
   const links = [...profile.socialLinks, { label: t("source"), url: profile.repositoryUrl }];
 
   return (
-    <footer className="border-border text-muted-foreground flex flex-wrap justify-between gap-4 border-t px-[clamp(16px,5vw,72px)] py-8 text-sm">
+    <footer className="border-border text-muted-foreground flex flex-wrap justify-between gap-4 border-t px-[clamp(16px,5vw,72px)] pt-8 pb-24 text-sm">
       <p className="font-mono">
         © {new Date().getFullYear()} {profile.name} · {t("role")}
       </p>

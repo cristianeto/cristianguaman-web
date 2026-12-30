@@ -6,10 +6,17 @@ import { samplePoints } from "./sample-points";
 import { BOARD, paintShape, type ShapeName } from "./shapes";
 import { useReducedMotion } from "./use-reduced-motion";
 
-const COUNT = 1500;
-
 /** A small figure made of particles. It sways only while `active` and on screen. */
-export function FigureCanvas({ figure, active }: { figure: ShapeName; active: boolean }) {
+export function FigureCanvas({
+  figure,
+  active,
+  count = 1500,
+}: {
+  figure: ShapeName;
+  active: boolean;
+  /** Fewer for a tiny figure, which would otherwise turn into a solid blot. */
+  count?: number;
+}) {
   const ref = useRef<HTMLCanvasElement>(null);
   const still = useReducedMotion();
 
@@ -20,7 +27,7 @@ export function FigureCanvas({ figure, active }: { figure: ShapeName; active: bo
 
     const board = paintShape(figure).getContext("2d")!;
     const data = board.getImageData(0, 0, BOARD.width, BOARD.height).data;
-    const points = samplePoints(data, BOARD.width, BOARD.height, COUNT);
+    const points = samplePoints(data, BOARD.width, BOARD.height, count);
     let frame = 0;
     let visible = false;
 
@@ -77,7 +84,7 @@ export function FigureCanvas({ figure, active }: { figure: ShapeName; active: bo
       viewObserver.disconnect();
       themeObserver.disconnect();
     };
-  }, [figure, active, still]);
+  }, [figure, active, count, still]);
 
   return <canvas ref={ref} aria-hidden="true" className="block size-full" />;
 }

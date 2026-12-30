@@ -14,7 +14,7 @@ export function SiteHeader() {
 
   return (
     <header className="bg-background/90 fixed inset-x-0 top-0 z-50 flex backdrop-blur-md items-center justify-between border-b px-[clamp(12px,5vw,72px)] py-4">
-      <Link href="/" className="font-mono font-semibold">
+      <Link href="/#top" className="font-mono font-semibold">
         <span aria-hidden="true">
           {profile.mark}
           <span className="text-brand">_</span>
