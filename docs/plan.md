@@ -12,15 +12,18 @@ sin un `/security-review` sin hallazgos abiertos.
 | 4 | `design-and-languages` | Rutas `/es` y `/en`, temas, tipografía, encabezado, pie y base de animación | Cambiar idioma y tema | Hecho (29/12/2026) |
 | 5 | `test-environment` | Rama y Worker de test, direcciones cortas y sin vistas previas por rama | Probar en test antes de publicar | Hecho (29/12/2026) |
 | 6 | `home-hero` | Portada: retrato de partículas 3D y terminal | Decir "wao" en la primera pantalla | En curso |
-| 7 | `portfolio` | Lista interactiva y detalle de proyectos | Recorrer los trabajos | En curso |
-| 8 | `services` | Cómo te ayudo (cinco servicios) y cómo trabajo | Saber qué ofrece | Pendiente |
-| 9 | `about-experience` | Bio, stack, línea de tiempo y CV | Leer el perfil y descargar el CV | Pendiente |
-| 10 | `blog` | Artículos en MDX | Publicar un artículo | Pendiente |
-| 11 | `contact` | Formulario, correo y redes | Recibir un mensaje | Pendiente |
-| 12 | `launch` | SEO, Open Graph, sitemap, Lighthouse y dominio | Compartir el enlace real | Pendiente |
+| 7 | `portfolio` | Lista interactiva y detalle de proyectos | Recorrer los trabajos | Hecho (29/12/2026) |
+| 8 | `services` | Cómo te ayudo (seis servicios, la IA primero) y cómo trabajo | Saber qué ofrece | En curso |
+| 9 | `portfolio-carousel` | Portafolio en carrusel con capturas, con el nombre «Portafolio» | Ver los trabajos | En curso |
+| 10 | `audience-switch` | Selector «reclutador / cliente» que cambia frase, proyectos y servicios | Leer la web según a qué se viene | En curso |
+| 11 | `about-experience` | Sobre mí, línea de tiempo y formación; la descarga del CV queda para después | Leer el perfil y la trayectoria | En curso |
+| 12 | `contact` | Formulario tipo terminal, correo y redes | Recibir un mensaje | En curso |
+| 13 | `header-nav` | Menú del encabezado y botón «Hablemos» | Saltar a cada sección | En curso |
+| 14 | `blog` | Artículos en MDX | Publicar un artículo | Pendiente |
+| 15 | `launch` | SEO, Open Graph, sitemap, Lighthouse y dominio | Compartir el enlace real | Pendiente |
 
 El orden en la página es: portada, portafolio, cómo te ayudo, cómo trabajo, sobre mí,
-blog y contacto.
+contacto; el blog, cuando exista, irá antes del contacto.
 
 ## Para después
 
@@ -34,6 +37,6 @@ blog y contacto.
 | Foto de frente, con buena luz y fondo liso | 6 |
 | De 3 a 6 proyectos reales, con problema, solución y enlaces | 7 |
 | Confirmar la descripción de cada servicio y los pasos de trabajo | 8 |
-| Experiencia, stack y CV en PDF (español e inglés) | 9 |
-| Correo de destino y enlaces a GitHub, LinkedIn y otras redes | 11 |
-| Dominio | 12 |
+| Experiencia, stack y CV en PDF (español e inglés) | 11 |
+| Cuenta y clave de Resend (ver `docs/produccion.md`) | 12 |
+| Dominio | 15 |

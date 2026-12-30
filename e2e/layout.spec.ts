@@ -12,7 +12,17 @@ test("switching language keeps the page and is remembered", async ({ page }) => 
 
 test("header and footer work with the keyboard", async ({ page }) => {
   await page.goto("/en");
-  for (const name of ["Cristian Guamán, home", "Español", "English"]) {
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Cristian Guamán, home" })).toBeFocused();
+  for (const name of ["Portfolio", "How I help", "How I work", "About"]) {
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("navigation").getByRole("link", { name })).toBeFocused();
+  }
+  for (const name of ["Recruiter", "Client"]) {
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("button", { name, exact: true })).toBeFocused();
+  }
+  for (const name of ["Español", "English"]) {
     await page.keyboard.press("Tab");
     await expect(page.getByRole("link", { name })).toBeFocused();
   }
@@ -20,12 +30,19 @@ test("header and footer work with the keyboard", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Switch theme" })).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("html")).toHaveClass(/\blight\b/);
-  // The projects come between the header and the footer.
   await page.keyboard.press("Tab");
-  await expect(page.getByRole("button", { name: /Citiomed/ })).toBeFocused();
-  await page.getByRole("button", { name: /Other work/ }).focus();
+  await expect(page.getByRole("link", { name: "Let's talk" })).toBeFocused();
+  // The projects and services come between the header and the footer.
+  // Then the audience buttons of the hero.
+  for (const name of ["I'm recruiting", "I'm a client"]) {
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("button", { name })).toBeFocused();
+  }
   await page.keyboard.press("Tab");
-  await expect(page.getByRole("link", { name: "GitHub" })).toBeFocused();
+  await expect(page.locator("#work").getByRole("button", { name: "Pause" })).toBeFocused();
+  await page.locator("#contact").getByRole("button", { name: "send" }).focus();
+  await page.keyboard.press("Tab");
+  await expect(page.locator("footer").getByRole("link", { name: "GitHub" })).toBeFocused();
 });
 
 for (const width of [320, 768, 1440]) {
@@ -39,3 +56,15 @@ for (const width of [320, 768, 1440]) {
     expect(overflow).toBeLessThanOrEqual(0);
   });
 }
+
+test("the header button reaches the contact form, below the header", async ({ page }) => {
+  await page.goto("/es");
+  await page.getByRole("link", { name: "Hablemos" }).click();
+
+  const heading = page.getByRole("heading", { name: "¿Buscas un desarrollador?" });
+  await expect(heading).toBeInViewport();
+  const header = (await page.locator("header").boundingBox())!;
+  await expect
+    .poll(async () => (await heading.boundingBox())!.y)
+    .toBeGreaterThan(header.height - 1);
+});

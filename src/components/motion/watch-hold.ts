@@ -5,8 +5,6 @@ const SLOP = 10;
 const IGNORED = "a, button, input, label, h1, h2, li, p";
 
 type HoldHandlers = {
-  /** Whether there is something to reveal right now. */
-  enabled: () => boolean;
   /** Viewport coordinates of the finger, once it is holding. */
   move: (x: number, y: number) => void;
   end: () => void;
@@ -25,7 +23,7 @@ function lockSelection(locked: boolean) {
  * Press and hold over `element`, then drag. A swipe still scrolls the page. It listens on
  * the window because other content lies on top of the element. Returns the teardown.
  */
-export function watchHold(element: HTMLElement, { enabled, move, end }: HoldHandlers) {
+export function watchHold(element: HTMLElement, { move, end }: HoldHandlers) {
   let timer: ReturnType<typeof setTimeout> | undefined;
   let touching = false;
   let holding = false;
@@ -44,8 +42,7 @@ export function watchHold(element: HTMLElement, { enabled, move, end }: HoldHand
 
   const start = (event: TouchEvent) => {
     release();
-    if (!enabled() || event.touches.length !== 1 || (event.target as Element).closest(IGNORED))
-      return;
+    if (event.touches.length !== 1 || (event.target as Element).closest(IGNORED)) return;
 
     const { clientX: x, clientY: y } = event.touches[0];
     const rect = element.getBoundingClientRect();

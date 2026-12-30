@@ -1,26 +1,45 @@
 import { useTranslations } from "next-intl";
+import type { ReactNode } from "react";
 
-import { StageSection } from "@/components/motion/stage-section";
+import { AudienceSwitch } from "@/components/layout/audience-switch";
 import { profile } from "@/content/profile";
 
 import { Terminal } from "./terminal";
 
-const TERMINAL_ENTRIES = ["help", "when", "delivers"] as const;
+const CLIENT_ENTRIES = ["help", "when", "delivers"] as const;
+const RECRUITER_ENTRIES = ["stack", "experience"] as const;
 
 export function Hero() {
   const t = useTranslations("Hero");
-  const entries = TERMINAL_ENTRIES.map((key) => ({
-    command: t(`terminal.${key}.command`),
-    answer: t(`terminal.${key}.answer`),
-  }));
+  const rich = {
+    strong: (chunks: ReactNode) => (
+      <strong className="text-foreground font-medium">{chunks}</strong>
+    ),
+  };
+  const versions = [
+    {
+      audience: "client",
+      lead: t.rich("lead", rich),
+      entries: CLIENT_ENTRIES.map((key) => ({
+        command: t(`terminal.${key}.command`),
+        answer: t(`terminal.${key}.answer`),
+      })),
+    },
+    {
+      audience: "recruiter",
+      lead: t.rich("recruiterLead", rich),
+      entries: RECRUITER_ENTRIES.map((key) => ({
+        command: t(`recruiterTerminal.${key}.command`),
+        answer: t(`recruiterTerminal.${key}.answer`),
+      })),
+    },
+  ];
 
   return (
     // On narrow screens the text sits below the portrait and covers it while scrolling.
-    <StageSection
-      figure="person"
-      className="max-lg:to-background max-lg:via-background relative flex min-h-svh flex-col justify-center px-[clamp(16px,5vw,72px)] pb-20 max-lg:bg-linear-to-b max-lg:from-transparent max-lg:from-[36svh] max-lg:via-[47svh] max-lg:pt-[46svh] lg:w-[52vw] lg:pt-24 lg:pr-0"
-    >
-      <div className="motion-safe:animate-in motion-safe:slide-in-from-bottom-6 motion-safe:duration-700">
+    <section className="max-lg:to-background max-lg:via-background relative flex min-h-svh flex-col justify-center px-[clamp(16px,5vw,72px)] pb-20 max-lg:bg-linear-to-b max-lg:from-transparent max-lg:from-[36svh] max-lg:via-[47svh] max-lg:pt-[46svh] short:from-[26svh] short:via-[36svh] short:pt-[34svh] lg:w-[52vw] lg:pt-24 lg:pr-0">
+      {/* A column, so that a phone can show the audience buttons before the longer text. */}
+      <div className="motion-safe:animate-in motion-safe:slide-in-from-bottom-6 flex flex-col motion-safe:duration-700">
         <p className="text-brand mb-4 font-mono text-[13px] tracking-[0.14em] uppercase">
           {t("hello")}
         </p>
@@ -29,13 +48,25 @@ export function Hero() {
           {profile.lastName}
           <span className="text-brand block">{t("role")}</span>
         </h1>
-        <p className="text-muted-foreground mt-6 max-w-[44ch] text-[clamp(17px,1.4vw,21px)]">
-          {t.rich("lead", {
-            strong: (chunks) => <strong className="text-foreground font-medium">{chunks}</strong>,
-          })}
+        <p className="text-muted-foreground mt-4 font-mono text-[clamp(14px,1.35vw,19px)] leading-snug font-medium">
+          {t("ai")}
         </p>
-        <Terminal entries={entries} />
+        {versions.map(({ audience, lead }) => (
+          <p
+            key={audience}
+            data-for={audience}
+            className="text-muted-foreground mt-6 max-w-[44ch] text-[clamp(17px,1.4vw,21px)] max-sm:order-1"
+          >
+            {lead}
+          </p>
+        ))}
+        <AudienceSwitch large className="mt-6 self-start max-sm:mt-5" />
+        {versions.map(({ audience, entries }) => (
+          <div key={audience} data-for={audience} className="max-sm:order-2">
+            <Terminal entries={entries} />
+          </div>
+        ))}
       </div>
-    </StageSection>
+    </section>
   );
 }

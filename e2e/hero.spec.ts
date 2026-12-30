@@ -9,7 +9,7 @@ test.describe("without JavaScript", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(
       /Cristian\s*Guamán\s*Ingeniero de Software/,
     );
-    await expect(page.getByText("software que funciona")).toBeVisible();
+    await expect(page.getByText("Más de 8 años construyendo")).toBeVisible();
   });
 });
 
@@ -17,11 +17,11 @@ test("the terminal types for sighted visitors and gives screen readers the whole
   page,
 }) => {
   await page.goto("/en");
-  const terminal = page.getByTestId("terminal");
+  const terminal = page.getByTestId("terminal").first();
 
   await expect(terminal).toContainText("--help-with");
   await expect(terminal.getByText("clean, fast code you can maintain")).toBeHidden();
-  await expect(page.locator(".sr-only").filter({ hasText: "--delivers" })).toContainText(
+  await expect(page.locator(".sr-only").filter({ hasText: "--delivers" }).first()).toContainText(
     "clean, fast code you can maintain",
   );
 });
@@ -30,10 +30,11 @@ test.describe("reduced motion", () => {
   test.use({ contextOptions: { reducedMotion: "reduce" } });
 
   test("the terminal is already written and the portrait is still", async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("audience", "client"));
     await page.goto("/en");
 
     for (const command of ["--help-with", "--when-to-call", "--delivers"]) {
-      await expect(page.getByTestId("terminal").getByText(command)).toBeVisible();
+      await expect(page.getByTestId("terminal").first().getByText(command)).toBeVisible();
     }
     await expect(page.getByTestId("particles")).toHaveAttribute("data-state", "still");
   });

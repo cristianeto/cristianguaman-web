@@ -6,7 +6,15 @@
   "Header": {
     "home": "Cristian Guamán, home",
     "language": "Language",
-    "theme": "Switch theme"
+    "theme": "Switch theme",
+    "sections": "Sections",
+    "nav": {
+      "work": "Portfolio",
+      "services": "How I help",
+      "process": "How I work",
+      "about": "About"
+    },
+    "talk": "Let's talk"
   },
   "Footer": {
     "role": "Software Engineer",
@@ -29,13 +37,124 @@
         "command": "$ cristian --delivers",
         "answer": "clean, fast code you can maintain"
       }
+    },
+    "ai": "+ Applied AI: assistants, agents and automation",
+    "recruiterLead": "Over 8 years building systems that talk to each other: <strong>APIs, real-time data and applied AI</strong>.",
+    "recruiterTerminal": {
+      "stack": {
+        "command": "$ cristian --stack",
+        "answer": "Angular · React · .NET Core · Java · Node.js · AWS"
+      },
+      "experience": {
+        "command": "$ cristian --experience",
+        "answer": "8+ years · own products and client work"
+      }
     }
   },
   "Portfolio": {
-    "kicker": "portfolio",
-    "title": "Projects",
+    "kicker": "work",
+    "title": "Portfolio",
     "problem": "Problem",
     "solution": "Solution",
-    "visit": "Visit {site}"
+    "visit": "Visit {site}",
+    "pause": "Pause",
+    "resume": "Resume",
+    "before": "Before",
+    "after": "Now"
+  },
+  "Services": {
+    "kicker": "how I help",
+    "title": "What can I do for you?",
+    "pause": "Pause",
+    "resume": "Resume",
+    "also": "Already have a system? I fix those too.",
+    "skills": {
+      "kicker": "what I do",
+      "title": "Full stack, end to end"
+    }
+  },
+  "Process": {
+    "kicker": "how I work",
+    "title": "You always know where it stands",
+    "steps": {
+      "talk": {
+        "title": "We talk",
+        "text": "I learn your business and the goal."
+      },
+      "proposal": {
+        "title": "Proposal",
+        "text": "Scope, timeline and price in writing."
+      },
+      "build": {
+        "title": "I build",
+        "text": "You see progress on a preview link."
+      },
+      "ship": {
+        "title": "I ship",
+        "text": "On your domain, with support at launch."
+      }
+    }
+  },
+  "Audience": {
+    "label": "Who this site is for",
+    "client": {
+      "long": "I'm a client",
+      "short": "Client"
+    },
+    "recruiter": {
+      "long": "I'm recruiting",
+      "short": "Recruiter"
+    }
+  },
+  "About": {
+    "kicker": "about me",
+    "title": "Who is behind this",
+    "bio": "I'm Cristian, from Ecuador. I like to understand the problem before writing code.",
+    "experience": "experience",
+    "education": "education",
+    "languages": {
+      "label": "Languages",
+      "list": "Native Spanish · Intermediate English (B1)"
+    }
+  },
+  "Contact": {
+    "kicker": "contact",
+    "client": {
+      "title": "Tell me your idea",
+      "lead": "Write what you need and I'll reply with the next steps."
+    },
+    "recruiter": {
+      "title": "Looking for a developer?",
+      "lead": "Tell me about the role and the team; I'll gladly reply."
+    },
+    "form": {
+      "file": "contact.sh",
+      "command": "./write-to-cristian",
+      "name": {
+        "label": "name",
+        "placeholder": "Your name"
+      },
+      "email": {
+        "label": "email",
+        "placeholder": "you@email.com"
+      },
+      "message": {
+        "label": "message",
+        "placeholder": {
+          "client": "What do you need? Tell me in your own words",
+          "recruiter": "The role, the team and how to reach you"
+        }
+      },
+      "send": "send",
+      "validating": "validating… ok",
+      "sending": "sending…",
+      "sent": "message delivered. I'll reply to your email.",
+      "failed": "Your message could not be sent. Try again or write to me at <email></email>.",
+      "errors": {
+        "name": "Write your name.",
+        "email": "Check your email.",
+        "message": "Write your message."
+      }
+    }
   }
 }

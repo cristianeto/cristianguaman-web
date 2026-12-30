@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 
+import { AudienceScript } from "@/components/layout/audience-script";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { ThemeProvider } from "@/components/layout/theme-provider";
@@ -33,8 +34,11 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
       lang={locale}
       className={`${spaceGrotesk.variable} ${jetBrainsMono.variable} dark h-full antialiased`}
       suppressHydrationWarning
+      // Lets Next skip the smooth scroll when it changes route (changing language).
+      data-scroll-behavior="smooth"
     >
       <body className="flex min-h-full flex-col">
+        <AudienceScript />
         <ThemeProvider>
           <NextIntlClientProvider>
             <SiteHeader />

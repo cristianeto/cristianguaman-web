@@ -15,6 +15,7 @@
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
+  --color-warning: var(--warning);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -54,6 +55,7 @@
   --accent: #e8ecdf;
   --accent-foreground: #10150f;
   --brand: #3d6b08;
+  --warning: #8a5300;
   --destructive: oklch(0.577 0.245 27.325);
   --border: #10150f1f;
   --input: #10150f1f;
@@ -77,6 +79,7 @@
   --accent: #151c19;
   --accent-foreground: #eef3ea;
   --brand: #b6f23c;
+  --warning: #ffc857;
   --destructive: oklch(0.704 0.191 22.216);
   --border: #ffffff1c;
   --input: #ffffff1c;
@@ -125,3 +128,45 @@
     pointer-events: none;
   }
 }
+
+/* How long a service stays open before the next one. */
+@theme {
+  --animate-progress: progress 5s linear forwards;
+
+  @keyframes progress {
+    from {
+      transform: scaleX(0);
+    }
+  }
+}
+
+/* One version per audience; see lib/audience.ts. */
+html:not([data-audience="client"]) [data-for="client"],
+html[data-audience="client"] [data-for="recruiter"] {
+  display: none !important;
+}
+
+/* The jobs of the timeline drift gently while they wait to be opened. */
+@theme {
+  --animate-float: float 5s ease-in-out infinite;
+
+  @keyframes float {
+    50% {
+      transform: translateY(-7px);
+    }
+  }
+}
+
+/* The header is fixed: a section reached from the menu stops below it, not under it. */
+html {
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* A short phone: a smaller portrait, so the audience buttons stay in the first screen. */
+@custom-variant short (@media (max-width: 639px) and (max-height: 699px));
