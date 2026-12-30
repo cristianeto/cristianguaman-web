@@ -28,7 +28,9 @@
   },
   "Footer": {
     "role": "Ingeniero de Software",
-    "source": "Código de esta web"
+    "source": "Código de esta web",
+    "privacy": "Privacidad",
+    "cookies": "Cookies"
   },
   "Hero": {
     "hello": "> hola, soy",
@@ -172,5 +174,57 @@
     "command": "cd /esa-pagina",
     "error": "bash: esa página no existe (404)",
     "home": "Volver al inicio"
+  },
+  "Consent": {
+    "label": "Analítica",
+    "text": "Uso Google Analytics para saber qué partes de la página sirven. Solo si lo aceptas.",
+    "privacy": "Privacidad",
+    "accept": "Aceptar",
+    "reject": "Rechazar"
+  },
+  "Privacy": {
+    "title": "Privacidad",
+    "updated": "Última actualización: 30 de diciembre de 2026",
+    "back": "Volver al inicio",
+    "blocks": [
+      {
+        "title": "Quién responde",
+        "paragraphs": [
+          "Este es el sitio personal de Cristian Guamán, desde Ecuador. Para cualquier duda sobre tus datos, escribe al correo del final de la página."
+        ]
+      },
+      {
+        "title": "Medición, solo si aceptas",
+        "paragraphs": [
+          "Si aceptas, Google Analytics (Google) registra las páginas vistas, los clics en contacto y proyectos, el envío del formulario (sin su contenido), la versión e idioma que eliges, tu país y ciudad aproximados, el tipo de dispositivo y la página de la que llegas.",
+          "Usa cookies cuyo nombre empieza por _ga. Google conserva los datos como máximo 14 meses y puede tratarlos fuera de tu país. No se usan para publicidad.",
+          "Si rechazas, no se carga nada de Google. Puedes cambiar tu respuesta cuando quieras con «Cookies», al pie de la página."
+        ]
+      },
+      {
+        "title": "Formulario de contacto",
+        "paragraphs": [
+          "Tu nombre, tu correo y tu mensaje me llegan por correo a través de Resend. Los uso solo para responderte."
+        ]
+      },
+      {
+        "title": "Alojamiento",
+        "paragraphs": [
+          "Cloudflare sirve la página y para ello trata datos técnicos, como tu dirección IP."
+        ]
+      },
+      {
+        "title": "Lo que guarda tu navegador",
+        "paragraphs": [
+          "El idioma (una cookie), el tema, la versión que eliges y tu respuesta sobre la analítica, que se vuelve a preguntar a los 12 meses."
+        ]
+      },
+      {
+        "title": "Tus derechos",
+        "paragraphs": [
+          "Puedes pedir ver, corregir o borrar tus datos escribiendo al correo de abajo."
+        ]
+      }
+    ]
   }
 }

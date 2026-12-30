@@ -22,6 +22,8 @@ export function LanguageSwitch() {
           href={pathname}
           locale={locale}
           lang={locale}
+          data-track="language"
+          data-track-value={locale}
           aria-current={locale === current ? "true" : undefined}
           className="tap-y press not-aria-[current=true]:hover:bg-muted text-muted-foreground aria-[current=true]:bg-primary aria-[current=true]:text-primary-foreground rounded-full px-2.5 py-1.5 uppercase lg:px-3.5 lg:py-2 lg:leading-5 aria-[current=true]:font-semibold"
         >

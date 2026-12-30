@@ -25,6 +25,7 @@ sin un `/security-review` sin hallazgos abiertos.
 | 17 | `one-audience-switch` | Reclutador/Cliente del encabezado solo al salir de la portada | No ver el control dos veces | En curso |
 | 18 | `blog` | Artículos en MDX | Publicar un artículo | Pendiente |
 | 19 | `launch` | SEO, Open Graph, sitemap, Lighthouse y dominio | Compartir el enlace real | En curso |
+| 20 | `analytics` | Aviso de consentimiento, Google Analytics y privacidad | Saber si el enlace funciona | En curso |
 
 El orden en la página es: portada, portafolio, cómo te ayudo, cómo trabajo, sobre mí,
 contacto; el blog, cuando exista, irá antes del contacto.
