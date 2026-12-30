@@ -15,7 +15,7 @@ export function ServiceDetail({ service, locale }: { service: Service; locale: L
           </li>
         ))}
       </ul>
-      <ul className="mt-3 flex flex-wrap gap-1.5 font-mono text-[11px] empty:hidden">
+      <ul className="mt-3 flex flex-wrap gap-1.5 font-mono text-xs empty:hidden">
         {service.tags.map((tag) => (
           <li key={tag.en} className="rounded-full border px-2.5 py-0.5">
             {tag[locale]}

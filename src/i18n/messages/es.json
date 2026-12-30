@@ -12,10 +12,17 @@
       "work": "Portafolio",
       "services": "Cómo te ayudo",
       "process": "Cómo trabajo",
-      "about": "Sobre mí"
+      "about": "Sobre mí",
+      "contact": "Contacto",
+      "skills": "Qué sé hacer"
     },
     "talk": "Hablemos",
-    "top": "Volver arriba"
+    "top": "Volver arriba",
+    "menu": "Menú",
+    "close": "Cerrar menú",
+    "command": "ls ./secciones",
+    "viewAs": "Ver la página como",
+    "skip": "Saltar al contenido"
   },
   "Footer": {
     "role": "Ingeniero de Software",

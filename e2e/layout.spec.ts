@@ -13,8 +13,10 @@ test("switching language keeps the page and is remembered", async ({ page }) => 
 test("header and footer work with the keyboard", async ({ page }) => {
   await page.goto("/en");
   await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
+  await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Cristian Guamán, home" })).toBeFocused();
-  for (const name of ["Portfolio", "How I help", "How I work", "About"]) {
+  for (const name of ["Portfolio", "What I do", "How I work", "About"]) {
     await page.keyboard.press("Tab");
     await expect(page.getByRole("navigation").getByRole("link", { name })).toBeFocused();
   }
