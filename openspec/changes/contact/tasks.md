@@ -14,4 +14,4 @@
 ## 3. Cierre
 
 - [x] 3.1 Actualizar `docs/plan.md`, con contacto antes que el blog
-- [ ] 3.2 Correr `/security-review` y no dejar hallazgos abiertos
+- [x] 3.2 Correr `/security-review` y no dejar hallazgos abiertos
