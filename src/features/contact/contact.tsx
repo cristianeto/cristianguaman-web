@@ -30,13 +30,13 @@ export function Contact() {
             <p className="text-muted-foreground max-w-[40ch] text-lg">{t(`${audience}.lead`)}</p>
           </div>
         ))}
-        <ul className="mt-7 flex flex-wrap gap-x-5 gap-y-2.5 font-mono text-sm">
+        <ul className="mt-7 flex flex-wrap gap-x-5 gap-y-5 font-mono text-sm">
           {links.map(({ label, url, external }) => (
             <li key={url}>
               <a
                 href={url}
                 {...(external && { target: "_blank", rel: "noreferrer" })}
-                className="border-brand hover:text-brand border-b pb-0.5 break-all"
+                className="tap-y border-brand hover:text-brand border-b pb-0.5 break-all"
               >
                 {label}
                 {external && <span aria-hidden="true"> ↗</span>}

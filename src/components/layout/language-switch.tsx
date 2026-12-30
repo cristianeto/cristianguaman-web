@@ -23,7 +23,7 @@ export function LanguageSwitch() {
           locale={locale}
           lang={locale}
           aria-current={locale === current ? "true" : undefined}
-          className="text-muted-foreground aria-[current=true]:bg-primary aria-[current=true]:text-primary-foreground rounded-full px-2.5 py-1.5 uppercase lg:px-3.5 lg:py-2 lg:leading-5 aria-[current=true]:font-semibold"
+          className="tap-y press not-aria-[current=true]:hover:bg-muted text-muted-foreground aria-[current=true]:bg-primary aria-[current=true]:text-primary-foreground rounded-full px-2.5 py-1.5 uppercase lg:px-3.5 lg:py-2 lg:leading-5 aria-[current=true]:font-semibold"
         >
           {locale}
           {/* Keeps the visible code in the name and adds what it means. */}

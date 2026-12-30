@@ -38,9 +38,12 @@ export function ServicePanels({
 
   useEffect(() => {
     if (!ref.current) return;
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), {
-      threshold: 0.4,
-    });
+    const observer = new IntersectionObserver(
+      (entries) => setInView(entries[entries.length - 1].isIntersecting),
+      {
+        threshold: 0.4,
+      },
+    );
     observer.observe(ref.current);
     return () => observer.disconnect();
   }, []);
@@ -50,7 +53,7 @@ export function ServicePanels({
       <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
         {heading}
         {advances && (
-          <Button variant="outline" onClick={() => setPaused(!paused)}>
+          <Button variant="outline" className="tap-y" onClick={() => setPaused(!paused)}>
             {paused ? labels.resume : labels.pause}
           </Button>
         )}

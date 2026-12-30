@@ -96,6 +96,15 @@
   html {
     @apply font-sans;
   }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
   a:focus-visible {
     outline: 3px solid var(--brand);
     outline-offset: 3px;
@@ -170,3 +179,59 @@ html {
 
 /* A short phone: tighter text, so the portrait stays big and the audience buttons still show. */
 @custom-variant short (@media (max-width: 639px) and (max-height: 699px));
+
+/* A finger needs about 40px: the area grows, what is seen does not. */
+@utility tap-y {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    height: max(100%, 40px);
+    translate: 0 -50%;
+  }
+}
+
+/* The element gives a little when pressed. */
+@utility press {
+  transition-property: color, background-color, border-color, scale;
+  transition-duration: 150ms;
+
+  &:active {
+    scale: 0.96;
+  }
+}
+
+/* The pieces of the hero arrive one after another. */
+@utility enter-stagger {
+  @media (prefers-reduced-motion: no-preference) {
+    & > * {
+      animation: rise 600ms ease-out backwards;
+    }
+
+    & > :nth-child(2) {
+      animation-delay: 100ms;
+    }
+
+    & > :nth-child(3) {
+      animation-delay: 200ms;
+    }
+
+    & > :nth-child(n + 4) {
+      animation-delay: 300ms;
+    }
+
+    & > :nth-child(n + 7) {
+      animation-delay: 400ms;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}

@@ -14,7 +14,10 @@ export function BackToTop() {
 
   useEffect(() => {
     if (!firstScreen.current) return;
-    const observer = new IntersectionObserver(([entry]) => setShown(!entry.isIntersecting));
+    // Under load several entries arrive together: only the last one is current.
+    const observer = new IntersectionObserver((entries) =>
+      setShown(!entries[entries.length - 1].isIntersecting),
+    );
     observer.observe(firstScreen.current);
     return () => observer.disconnect();
   }, []);

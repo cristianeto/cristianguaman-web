@@ -60,7 +60,7 @@ export function Terminal({ entries }: { entries: TerminalEntry[] }) {
   const still = useReducedMotion();
 
   return (
-    <div className="border-border bg-card/85 mt-8 max-w-130 rounded-2xl border px-4.5 py-3.5 font-mono text-xs backdrop-blur-sm sm:text-[13.5px]">
+    <div className="border-border bg-card/85 [&_p]:text-wrap mt-8 max-w-130 rounded-2xl border px-4.5 py-3.5 font-mono text-xs backdrop-blur-sm sm:text-[13.5px]">
       {/* Screen readers always get the whole text, never the letter by letter version. */}
       <div className="sr-only">
         {entries.map((entry) => (

@@ -39,7 +39,7 @@ export function Hero() {
     // On narrow screens the text sits below the portrait and covers it while scrolling.
     <section className="max-lg:to-background max-lg:via-background relative flex min-h-svh flex-col justify-center px-[clamp(16px,5vw,72px)] pb-20 max-lg:bg-linear-to-b max-lg:from-transparent max-lg:from-[36svh] max-lg:via-[47svh] max-lg:pt-[46svh] lg:w-[52vw] lg:pt-24 lg:pr-0">
       {/* A column, so that a phone can show the audience buttons before the longer text. */}
-      <div className="motion-safe:animate-in motion-safe:slide-in-from-bottom-6 flex flex-col motion-safe:duration-700">
+      <div className="enter-stagger flex flex-col">
         <p className="text-brand mb-4 font-mono text-[13px] tracking-[0.14em] uppercase short:mb-2">
           {t("hello")}
         </p>

@@ -57,7 +57,7 @@ export function ProjectDetail({ project, locale }: { project: Project; locale: L
           href={project.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-brand mt-4 inline-block underline underline-offset-4"
+          className="tap-y text-brand mt-4 inline-block underline underline-offset-4"
         >
           {t("visit", { site: new URL(project.url).host })} <span aria-hidden="true">↗</span>
         </a>

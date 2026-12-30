@@ -14,7 +14,7 @@ export function SiteHeader() {
 
   return (
     <header className="bg-background/90 fixed inset-x-0 top-0 z-50 flex backdrop-blur-md items-center justify-between border-b px-[clamp(12px,5vw,72px)] py-4">
-      <Link href="/#top" className="font-mono font-semibold">
+      <Link href="/#top" className="tap-y font-mono font-semibold">
         <span aria-hidden="true">
           {profile.mark}
           <span className="text-brand">_</span>
@@ -41,7 +41,7 @@ export function SiteHeader() {
         <ThemeToggle />
         <a
           href="#contact"
-          className="bg-primary text-primary-foreground focus-visible:outline-brand rounded-full px-3 py-2 text-sm font-bold lg:flex lg:h-11 lg:items-center lg:px-6 lg:text-[15px] whitespace-nowrap outline-offset-2 focus-visible:outline-2 max-[359px]:hidden sm:px-4"
+          className="tap-y press bg-primary text-primary-foreground focus-visible:outline-brand rounded-full px-3 py-2 text-sm font-bold lg:flex lg:h-11 lg:items-center lg:px-6 lg:text-[15px] whitespace-nowrap outline-offset-2 focus-visible:outline-2 max-[359px]:hidden sm:px-4"
         >
           {t("talk")}
         </a>

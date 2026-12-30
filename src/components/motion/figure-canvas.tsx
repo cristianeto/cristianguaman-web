@@ -69,8 +69,8 @@ export function FigureCanvas({
     };
 
     const sizeObserver = new ResizeObserver(update);
-    const viewObserver = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
+    const viewObserver = new IntersectionObserver((entries) => {
+      visible = entries[entries.length - 1].isIntersecting;
       update();
     });
     const themeObserver = new MutationObserver(update);

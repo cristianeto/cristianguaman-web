@@ -20,6 +20,13 @@ import { cn } from "@/lib/utils";
 import { ProjectDetail } from "./project-detail";
 import { placement, useRing } from "./use-ring";
 
+/** Lifts a card off the page. A dark page hides a black shadow, so there it is a lime glow. */
+const CARD_SHADOW = {
+  back: "shadow-[0_0_0_1px_rgb(16_21_15/0.06),0_4px_10px_-4px_rgb(16_21_15/0.18),0_18px_32px_-12px_rgb(16_21_15/0.3)] dark:shadow-[0_0_0_1px_rgb(255_255_255/0.09),0_10px_32px_-10px_rgb(182_242_60/0.22)]",
+  front:
+    "border-brand shadow-[0_6px_14px_-6px_rgb(16_21_15/0.22),0_24px_40px_-14px_rgb(16_21_15/0.38)] dark:shadow-[0_12px_44px_-8px_rgb(182_242_60/0.4)]",
+};
+
 export function ProjectCarousel({
   projects,
   locale,
@@ -68,7 +75,9 @@ export function ProjectCarousel({
 
   useEffect(() => {
     if (!ref.current) return;
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting));
+    const observer = new IntersectionObserver((entries) =>
+      setInView(entries[entries.length - 1].isIntersecting),
+    );
     observer.observe(ref.current);
     return () => observer.disconnect();
   }, [ref]);
@@ -83,7 +92,7 @@ export function ProjectCarousel({
       <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
         {heading}
         {!still && (
-          <Button variant="outline" onClick={() => setPaused(!paused)}>
+          <Button variant="outline" className="tap-y" onClick={() => setPaused(!paused)}>
             {paused ? labels.resume : labels.pause}
           </Button>
         )}
@@ -100,7 +109,7 @@ export function ProjectCarousel({
           ref={ref}
           data-ring
           aria-hidden="true"
-          className="relative isolate h-72 overflow-hidden [--ring:min(430px,36vw)] md:h-96"
+          className="relative isolate h-84 overflow-hidden [--ring:min(430px,36vw)] md:h-112"
         >
           {projects.map((project, i) => (
             // Hidden from assistive tech and the keyboard on purpose: see above.
@@ -118,8 +127,8 @@ export function ProjectCarousel({
                 setHovered(i);
               }}
               className={cn(
-                "bg-card absolute top-2 left-1/2 -ml-34 flex h-64 w-68 cursor-pointer flex-col overflow-hidden rounded-2xl border md:-ml-55 md:h-92 md:w-110",
-                i === shown && "border-brand",
+                "bg-card absolute top-4 left-1/2 -ml-34 flex h-64 w-68 cursor-pointer flex-col overflow-hidden rounded-2xl border border-transparent md:-ml-55 md:h-92 md:w-110",
+                i === shown ? CARD_SHADOW.front : CARD_SHADOW.back,
               )}
             >
               <div className="relative min-h-0 flex-1">
@@ -144,7 +153,11 @@ export function ProjectCarousel({
           ))}
         </div>
 
-        <div data-picker {...hold} className="mt-4 flex flex-wrap justify-center gap-1.5">
+        <div
+          data-picker
+          {...hold}
+          className="relative -mt-3 flex flex-wrap justify-center gap-x-1.5 gap-y-3 md:-mt-8"
+        >
           {projects.map((project, i) => (
             <Button
               key={project.id}
@@ -152,7 +165,7 @@ export function ProjectCarousel({
               size="sm"
               aria-pressed={i === shown}
               aria-controls={`project-${project.id}`}
-              className={cn("font-mono", i === shown && "border-brand")}
+              className={cn("tap-y font-mono", i === shown && "border-brand")}
               onClick={() => choose(i)}
               onFocus={() => bring(i)}
             >
