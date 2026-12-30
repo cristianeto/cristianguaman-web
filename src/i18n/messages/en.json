@@ -197,7 +197,7 @@
       {
         "title": "Measuring, only if you accept",
         "paragraphs": [
-          "If you accept, Google Analytics (Google) records the pages viewed, clicks on contact and projects, CV downloads, that the form was sent (not what it says), the version and language you choose, your approximate country and city, the kind of device and the page you came from.",
+          "If you accept, Google Analytics (Google) records the pages viewed, clicks on contact and projects, CV downloads, whether you reach the end of a page, whether you start filling in the form and send it (not what it says), the version and language you choose, your approximate country and city, the kind of device and the page you came from.",
           "It uses cookies whose names start with _ga. Google keeps the data for 14 months at most and may process it outside your country. It is not used for advertising.",
           "If you reject, nothing from Google is loaded. You can change your answer at any time with \"Cookies\", at the foot of the page."
         ]

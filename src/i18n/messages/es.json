@@ -197,7 +197,7 @@
       {
         "title": "Medición, solo si aceptas",
         "paragraphs": [
-          "Si aceptas, Google Analytics (Google) registra las páginas vistas, los clics en contacto y proyectos, la descarga del CV, el envío del formulario (sin su contenido), la versión e idioma que eliges, tu país y ciudad aproximados, el tipo de dispositivo y la página de la que llegas.",
+          "Si aceptas, Google Analytics (Google) registra las páginas vistas, los clics en contacto y proyectos, la descarga del CV, si llegas al final de una página, si empiezas a rellenar el formulario y si lo envías (sin su contenido), la versión e idioma que eliges, tu país y ciudad aproximados, el tipo de dispositivo y la página de la que llegas.",
           "Usa cookies cuyo nombre empieza por _ga. Google conserva los datos como máximo 14 meses y puede tratarlos fuera de tu país. No se usan para publicidad.",
           "Si rechazas, no se carga nada de Google. Puedes cambiar tu respuesta cuando quieras con «Cookies», al pie de la página."
         ]
