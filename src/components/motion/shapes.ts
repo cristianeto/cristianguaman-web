@@ -1,12 +1,10 @@
 import { gray } from "./gray";
-import { person } from "./person-shape";
 import { SERVICE_SHAPES } from "./service-shapes";
 
 /** Size of the drawing board every shape is painted on. */
 export const BOARD = { width: 400, height: 480 } as const;
 
 export type ShapeName =
-  | "person"
   | "calendar"
   | "scissors"
   | "pin"
@@ -112,7 +110,6 @@ function arrow(g: CanvasRenderingContext2D) {
 }
 
 export const SHAPES: Record<ShapeName, (g: CanvasRenderingContext2D) => void> = {
-  person,
   calendar,
   scissors,
   pin,
