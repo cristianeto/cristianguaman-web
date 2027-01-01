@@ -14,3 +14,8 @@
 
 - [x] 3.1 Revisar a 1440, 768, 375 y 320 px, en claro y oscuro
 - [x] 3.2 Actualizar `docs/plan.md`
+
+## 4. Ajuste tras verla en test
+
+- [x] 4.1 Figura más grande: sin el margen vacío y apoyada en el borde inferior
+- [x] 4.2 Foto a su tamaño completo y la lente la dibuja directamente
