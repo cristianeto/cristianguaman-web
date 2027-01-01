@@ -1,9 +1,11 @@
-import { samplePoints } from "./sample-points";
-import { BOARD, paintShape } from "./shapes";
+import { portraitPoints } from "./portrait-points";
+import type { Point } from "./sample-points";
+import { BOARD } from "./shapes";
 import { watchHold } from "./watch-hold";
 
 const GLYPHS = ["0", "1", "{", "}", "<", ">", "/", ";", "=", "(", ")"];
 const AWAY = -9999;
+const PORTRAIT = "/hero/portrait.webp";
 
 type Particle = {
   x: number;
@@ -20,11 +22,16 @@ export function startParticles(canvas: HTMLCanvasElement, still: boolean) {
   const context = canvas.getContext("2d");
   if (!context) return () => {};
 
-  const count = window.innerWidth < 600 ? 3200 : 7500;
-  const portrait = paintShape("person");
-  const data = portrait.getContext("2d")!.getImageData(0, 0, BOARD.width, BOARD.height).data;
-  const targets = samplePoints(data, BOARD.width, BOARD.height, count);
-  const particles: Particle[] = targets.map(() => ({
+  const count = window.innerWidth < 600 ? 5500 : 13000;
+  // The photo on a board of its own, standing on its lower edge. Empty until it has loaded.
+  const portrait = document.createElement("canvas");
+  portrait.width = BOARD.width;
+  portrait.height = BOARD.height;
+  const board = portrait.getContext("2d", { willReadFrequently: true })!;
+  const photo = new Image();
+  let targets: Point[] = [];
+  let sampledDark: boolean | undefined;
+  const particles: Particle[] = Array.from({ length: count }, () => ({
     x: (Math.random() - 0.5) * 1400,
     y: (Math.random() - 0.5) * 1400,
     z: (Math.random() - 0.5) * 900,
@@ -43,30 +50,26 @@ export function startParticles(canvas: HTMLCanvasElement, still: boolean) {
   let turnY = 0;
   let frame = 0;
   let visible = true;
-  const colors = { main: "", bright: "", lens: "", onLens: "" };
+  const colors = { main: "", bright: "", lens: "", card: "" };
 
   const readColors = () => {
     const style = getComputedStyle(canvas);
     colors.main = style.getPropertyValue("--brand");
     colors.bright = style.getPropertyValue("--foreground");
     colors.lens = style.getPropertyValue("--primary");
-    colors.onLens = style.getPropertyValue("--primary-foreground");
+    colors.card = style.getPropertyValue("--card");
   };
 
-  // The lens shows the silhouette as a flat shape. A photo will be drawn as it is.
-  const tinted = document.createElement("canvas");
-  tinted.width = BOARD.width;
-  tinted.height = BOARD.height;
-  const tintPicture = () => {
-    const ink = tinted.getContext("2d");
-    if (!ink) return;
-    ink.drawImage(portrait, 0, 0);
-    ink.globalCompositeOperation = "source-in";
-    ink.fillStyle = colors.onLens;
-    ink.fillRect(0, 0, BOARD.width, BOARD.height);
+  /** The points depend on the theme: what is drawn on black is left blank on white. */
+  const sample = () => {
+    const dark = document.documentElement.classList.contains("dark");
+    if (!photo.complete || !photo.naturalWidth || dark === sampledDark) return;
+    sampledDark = dark;
+    const { data } = board.getImageData(0, 0, BOARD.width, BOARD.height);
+    targets = portraitPoints(data, BOARD.width, BOARD.height, count, dark);
   };
 
-  const lensRadius = () => Math.min(width, height) * 0.16;
+  const lensRadius = () => Math.min(width, height) * 0.2;
 
   const resize = () => {
     const ratio = Math.min(window.devicePixelRatio, 2);
@@ -83,11 +86,20 @@ export function startParticles(canvas: HTMLCanvasElement, still: boolean) {
     context.beginPath();
     context.arc(pointerX, pointerY, radius, 0, Math.PI * 2);
     context.clip();
-    context.fillStyle = colors.lens;
+    context.fillStyle = colors.card;
     context.fillRect(0, 0, width, height);
+    // A soft light behind the figure, so that a dark suit stands out on a dark card.
+    const glow = context.createRadialGradient(pointerX, pointerY, 0, pointerX, pointerY, radius);
+    glow.addColorStop(0, colors.lens);
+    glow.addColorStop(1, "transparent");
+    context.globalAlpha = 0.22;
+    context.fillStyle = glow;
+    context.fillRect(0, 0, width, height);
+    context.globalAlpha = 1;
     context.translate(width / 2, height / 2);
     context.scale(scale, scale);
-    context.drawImage(tinted, -BOARD.width / 2, -BOARD.height / 2);
+    context.imageSmoothingQuality = "high";
+    context.drawImage(portrait, -BOARD.width / 2, -BOARD.height / 2);
     context.restore();
     context.strokeStyle = colors.lens;
     context.lineWidth = 2;
@@ -103,7 +115,7 @@ export function startParticles(canvas: HTMLCanvasElement, still: boolean) {
     const inside = pointerX > 0 && pointerX < width && pointerY > 0 && pointerY < height;
 
     if (!still) {
-      const goalY = inside ? ((pointerX - centerX) / width) * 0.7 : Math.sin(time / 2400) * 0.35;
+      const goalY = inside ? ((pointerX - centerX) / width) * 0.7 : Math.sin(time / 2400) * 0.18;
       const goalX = inside ? ((pointerY - centerY) / height) * 0.35 : 0;
       turnY += (goalY - turnY) * 0.05;
       turnX += (goalX - turnX) * 0.05;
@@ -116,6 +128,7 @@ export function startParticles(canvas: HTMLCanvasElement, still: boolean) {
     context.font = "600 11px monospace";
 
     particles.forEach((p, i) => {
+      if (!targets[i]) return;
       const [targetX, targetY, targetZ] = targets[i];
       if (still) {
         p.x = targetX;
@@ -127,7 +140,7 @@ export function startParticles(canvas: HTMLCanvasElement, still: boolean) {
         p.vz = (p.vz + (targetZ - p.z) * p.pull) * 0.84;
         p.x += p.vx;
         p.y += p.vy;
-        p.z += p.vz + Math.sin(time / 500 + i) * 0.12;
+        p.z += p.vz;
       }
       const x = p.x * cosY + p.z * sinY;
       const depth = p.z * cosY - p.x * sinY;
@@ -140,10 +153,10 @@ export function startParticles(canvas: HTMLCanvasElement, still: boolean) {
       const lit = Math.abs(p.y - scanLine) < 9;
       context.globalAlpha = lit ? 1 : Math.max(0.3, Math.min(1, 0.72 + z / 130));
       context.fillStyle = lit ? colors.bright : colors.main;
-      if (i % 17 === 0) {
+      if (i % 41 === 0) {
         context.fillText(GLYPHS[(i + Math.floor(time / 400)) % GLYPHS.length], screenX, screenY);
       } else {
-        const size = (lit ? 2.8 : 1.9) * perspective * Math.max(0.8, scale);
+        const size = (lit ? 2.2 : 1.35) * perspective * Math.max(0.8, scale);
         context.fillRect(screenX, screenY, size, size);
       }
     });
@@ -214,12 +227,20 @@ export function startParticles(canvas: HTMLCanvasElement, still: boolean) {
   // next-themes switches the theme by changing the class of <html>.
   const themeObserver = new MutationObserver(() => {
     readColors();
+    sample();
     if (still) draw(0);
   });
 
   readColors();
-  tintPicture();
   resize();
+  photo.onload = () => {
+    const fit = Math.min(BOARD.width / photo.width, BOARD.height / photo.height);
+    const [w, h] = [photo.width * fit, photo.height * fit];
+    board.drawImage(photo, (BOARD.width - w) / 2, BOARD.height - h, w, h);
+    sample();
+    if (still) draw(0);
+  };
+  photo.src = PORTRAIT;
   sizeObserver.observe(canvas);
   viewObserver.observe(canvas);
   themeObserver.observe(document.documentElement, { attributeFilter: ["class"] });
@@ -231,6 +252,7 @@ export function startParticles(canvas: HTMLCanvasElement, still: boolean) {
   update();
 
   return () => {
+    photo.onload = null;
     cancelAnimationFrame(frame);
     stopHold();
     sizeObserver.disconnect();
