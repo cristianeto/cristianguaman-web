@@ -1,11 +1,14 @@
 import { portraitPoints } from "./portrait-points";
 import type { Point } from "./sample-points";
-import { BOARD } from "./shapes";
 import { watchHold } from "./watch-hold";
 
 const GLYPHS = ["0", "1", "{", "}", "<", ">", "/", ";", "=", "(", ")"];
 const AWAY = -9999;
 const PORTRAIT = "/hero/portrait.webp";
+/** The units the figure is laid out in: the shape of the photo. */
+const FIGURE = { width: 418, height: 480 };
+/** The photo is read at more than one pixel per unit, for a finer face. */
+const DETAIL = 1.25;
 
 type Particle = {
   x: number;
@@ -23,11 +26,11 @@ export function startParticles(canvas: HTMLCanvasElement, still: boolean) {
   if (!context) return () => {};
 
   const count = window.innerWidth < 600 ? 5500 : 13000;
-  // The photo on a board of its own, standing on its lower edge. Empty until it has loaded.
-  const portrait = document.createElement("canvas");
-  portrait.width = BOARD.width;
-  portrait.height = BOARD.height;
-  const board = portrait.getContext("2d", { willReadFrequently: true })!;
+  // A copy of the photo to read its pixels from. Empty until it has loaded.
+  const reading = document.createElement("canvas");
+  reading.width = Math.round(FIGURE.width * DETAIL);
+  reading.height = Math.round(FIGURE.height * DETAIL);
+  const board = reading.getContext("2d", { willReadFrequently: true })!;
   const photo = new Image();
   let targets: Point[] = [];
   let sampledDark: boolean | undefined;
@@ -44,6 +47,8 @@ export function startParticles(canvas: HTMLCanvasElement, still: boolean) {
   let width = 0;
   let height = 0;
   let scale = 1;
+  /** Where the middle of the figure is: it stands on the lower edge of the canvas. */
+  let middleY = 0;
   let pointerX = AWAY;
   let pointerY = AWAY;
   let turnX = 0;
@@ -65,8 +70,12 @@ export function startParticles(canvas: HTMLCanvasElement, still: boolean) {
     const dark = document.documentElement.classList.contains("dark");
     if (!photo.complete || !photo.naturalWidth || dark === sampledDark) return;
     sampledDark = dark;
-    const { data } = board.getImageData(0, 0, BOARD.width, BOARD.height);
-    targets = portraitPoints(data, BOARD.width, BOARD.height, count, dark);
+    const { data } = board.getImageData(0, 0, reading.width, reading.height);
+    targets = portraitPoints(data, reading.width, reading.height, count, dark).map(([x, y, z]) => [
+      x / DETAIL,
+      y / DETAIL,
+      z,
+    ]);
   };
 
   const lensRadius = () => Math.min(width, height) * 0.2;
@@ -77,7 +86,8 @@ export function startParticles(canvas: HTMLCanvasElement, still: boolean) {
     canvas.width = width * ratio;
     canvas.height = height * ratio;
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    scale = Math.min(width / BOARD.width, height / BOARD.height) * 0.92;
+    scale = Math.min(width / FIGURE.width, (height * 0.94) / FIGURE.height);
+    middleY = height - (FIGURE.height / 2) * scale;
   };
 
   /** Inside the lens the particles give way to the picture they are drawn from. */
@@ -96,10 +106,11 @@ export function startParticles(canvas: HTMLCanvasElement, still: boolean) {
     context.fillStyle = glow;
     context.fillRect(0, 0, width, height);
     context.globalAlpha = 1;
-    context.translate(width / 2, height / 2);
+    context.translate(width / 2, middleY);
     context.scale(scale, scale);
     context.imageSmoothingQuality = "high";
-    context.drawImage(portrait, -BOARD.width / 2, -BOARD.height / 2);
+    // The photo itself, not the small copy, so that it stays sharp.
+    context.drawImage(photo, -FIGURE.width / 2, -FIGURE.height / 2, FIGURE.width, FIGURE.height);
     context.restore();
     context.strokeStyle = colors.lens;
     context.lineWidth = 2;
@@ -111,7 +122,7 @@ export function startParticles(canvas: HTMLCanvasElement, still: boolean) {
   const draw = (time: number) => {
     context.clearRect(0, 0, width, height);
     const centerX = width / 2;
-    const centerY = height / 2;
+    const centerY = middleY;
     const inside = pointerX > 0 && pointerX < width && pointerY > 0 && pointerY < height;
 
     if (!still) {
@@ -234,9 +245,8 @@ export function startParticles(canvas: HTMLCanvasElement, still: boolean) {
   readColors();
   resize();
   photo.onload = () => {
-    const fit = Math.min(BOARD.width / photo.width, BOARD.height / photo.height);
-    const [w, h] = [photo.width * fit, photo.height * fit];
-    board.drawImage(photo, (BOARD.width - w) / 2, BOARD.height - h, w, h);
+    board.imageSmoothingQuality = "high";
+    board.drawImage(photo, 0, 0, reading.width, reading.height);
     sample();
     if (still) draw(0);
   };
